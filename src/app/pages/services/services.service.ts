@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+﻿import { Injectable } from '@angular/core';
 
 export interface ServiceItem {
   title: string;
@@ -7,6 +7,7 @@ export interface ServiceItem {
   icon: string;
   desc: string;
   features: string[];
+  extras?: string[];
 }
 
 export interface CommitmentItem {
@@ -69,7 +70,18 @@ export class ServicesService {
       iconImage: 'assets/images/Matsupply.jpg',
       icon: ``,
       desc: 'We supply a comprehensive range of construction materials including structural steel, concrete products, lumber, rebar, pipes, fittings, and all essential building supplies to keep your project running without delays.',
-      features: ['Structural Steel & Rebar', 'Concrete & Lumber', 'Pipes & Fittings', 'Tools & Accessories']
+      features: ['Structural Steel & Rebar', 'Concrete & Lumber', 'Pipes & Fittings', 'Tools & Accessories'],
+      extras: [
+        'Oil-Immersed Transformer',
+        'Dry Type Transformer',
+        'MV & LV Circuit Breakers',
+        'MV & LV Power & Control Cables',
+        'MV Switchgears',
+        'LV Switchboards & Distribution Boards',
+        'Motor Control Centers',
+        'Panelboards',
+        'Protective Relays'
+      ]
     },
     {
       title: 'EQUIPMENT RENTAL',
@@ -101,7 +113,14 @@ export class ServicesService {
       iconImage: 'assets/images/sitecons.jpg',
       icon: ``,
       desc: 'Our experienced engineers and consultants provide expert on-site assessment, technical guidance, and tailored recommendations to help you build smarter, safer, and more efficiently.',
-      features: ['On-site Assessment', 'Technical Guidance', 'Safety Compliance', 'Expert Recommendations']
+      features: ['On-site Assessment', 'Technical Guidance', 'Safety Compliance', 'Expert Recommendations'],
+      extras: [
+        'Power System Analysis',
+        'Short Circuit, Arc Flash, Coordination Study, Load Flow',
+        'Preventive Maintenance & Testing (Electrical)',
+        'Thermographic Survey (IR Scan)',
+        'Civil & Structural Detailing'
+      ]
     }
   ];
 }

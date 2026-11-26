@@ -1,4 +1,4 @@
-<div class="services-page">
+﻿<div class="services-page">
   <section class="hero-section">
     <div class="hero-overlay"></div>
     <div class="hero-content">
@@ -56,14 +56,16 @@
         </div>
         <h3 class="service-name">{{ s.title }}</h3>
         <p class="service-desc">{{ s.desc }}</p>
-        <ul class="service-features">
-            <li *ngFor="let f of s.features">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            {{ f }}
-            </li>
-        </ul>
+        <div class="service-lists" [class.two-col]="s.extras?.length">
+            <ul class="service-features" *ngFor="let col of serviceColumns.get(s.title)">
+                <li *ngFor="let f of col">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                {{ f }}
+                </li>
+            </ul>
+        </div>
         </div>
     </div>
     </div>

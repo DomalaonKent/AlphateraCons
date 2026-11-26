@@ -69,7 +69,7 @@ get visibleTeam() {
   ];
 
   projects = [
-  { name: 'Municipal Project', type: 'Commercial Building', image: 'assets/images/6860e008-8d8e-4bcb-b6fc-502a3f2832a0.jfif' },
+  { id: 1, name: 'Municipal Project', type: 'Commercial Building', image: 'assets/images/6860e008-8d8e-4bcb-b6fc-502a3f2832a0.jfif' },
 ];
 
   stats: DashboardStats = { totalOrders: 0, pendingOrders: 0, completedOrders: 0 };
@@ -224,6 +224,10 @@ get visibleTeam() {
   goToAbout(): void    { this.router.navigate(['/dashboard/about']); }
   goToServices(): void  { this.router.navigate(['/dashboard/services']); }
   goToProjects(): void  { this.router.navigate(['/dashboard/projects']); }
+  openProject(id: number, event?: Event): void {
+    event?.preventDefault();
+    this.router.navigate(['/dashboard/projects'], { queryParams: { project: id } });
+  }
   goToOurTeam(): void   { this.router.navigate(['/dashboard/our-team']); }
   goToContacts(): void  { this.router.navigate(['/dashboard/contacts']); }
 }

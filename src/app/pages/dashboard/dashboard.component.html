@@ -1,9 +1,6 @@
 <div class="layout-wrapper" [class.sidebar-narrow]="sidebarNarrow">
-
-  <!-- Mobile Backdrop -->
   <div class="sidebar-backdrop" (click)="closeSidebar()" [class.show]="sidebarVisible && isMobile"></div>
 
-  <!-- ══ SIDEBAR ══ -->
   <aside class="sidebar" [class.sidebar-visible]="sidebarVisible">
 
     <div class="sidebar-header">
@@ -41,11 +38,6 @@
           </a>
         </li>
         <li>
-          <a class="nav-link" [class.active]="router.url.includes('/dashboard/our-team')" (click)="goToOurTeam()">
-            <span class="nav-dot"></span><span class="nav-label">Our Team</span>
-          </a>
-        </li>
-        <li>
           <a class="nav-link" [class.active]="router.url.includes('/dashboard/contacts')" (click)="goToContacts()">
             <span class="nav-dot"></span><span class="nav-label">Contacts</span>
           </a>
@@ -61,10 +53,8 @@
     </div>
   </aside>
 
-  <!-- ══ MAIN ══ -->
-  <div class="main-content">
 
-    <!-- Mobile top bar -->
+  <div class="main-content">
     <header class="mobile-bar">
       <button class="mob-toggle" (click)="toggleSidebar()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -80,10 +70,7 @@
 
     </header>
 
-    <!-- ══ DASHBOARD CONTENT ══ -->
     <ng-container *ngIf="!isChildRoute">
-
-      <!-- ══ HERO ══ -->
       <section id="home" class="hero">
         <div class="hero-overlay"></div>
         <div class="hero-inner">
@@ -97,19 +84,13 @@
         </div>
       </section>
 
-      <!-- ══ STATS ══ -->
       <div class="stats-bar" style="display:none"></div>
 
-      <!-- ══ ABOUT ══ -->
       <section id="about" class="about-sec">
         <div class="about-imgs">
           <!-- MAIN image: CONSMAT.avif -->
           <div class="aimg aimg-main">
-            <img src="assets/images/CONSMAT.avif" alt="Construction Materials" />
-          </div>
-          <!-- SMALL overlay image: CONSMAT1.webp -->
-          <div class="aimg aimg-small">
-            <img src="assets/images/CONSMAT1.webp" alt="Construction Supply" />
+            <img src="assets/images/group.jpg" alt="Group" />
           </div>
         </div>
         <div class="about-text">
@@ -170,7 +151,7 @@
             <div class="proj-info">
               <h3 class="proj-name">{{ p.name }}</h3>
               <p class="proj-type">{{ p.type }}</p>
-              <a class="proj-link" href="#">VIEW PROJECT &rarr;</a>
+              <a class="proj-link" href="#" (click)="openProject(p.id, $event)">VIEW PROJECT &rarr;</a>
             </div>
           </div>
         </div>
@@ -287,5 +268,5 @@
     <!-- Child pages render here -->
     <router-outlet></router-outlet>
 
-  </div><!-- /main-content -->
+  </div>
 </div>

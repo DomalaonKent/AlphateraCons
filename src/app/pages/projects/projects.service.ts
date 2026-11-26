@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+﻿import { Injectable } from '@angular/core';
 
 export interface ProjectItem {
   id: number;
@@ -37,9 +37,9 @@ export class ProjectsService {
   return [
     {
       id: 1,
-      title: 'Municipal Porject',
+      title: 'Municipal Project',
       category: 'Commercial',
-      location: 'Prieto DiazSorsogon, Philippines',
+      location: 'Prieto Diaz, Sorsogon, Philippines',
       year: '2024',
       status: 'Completed',
       image: 'assets/images/6860e008-8d8e-4bcb-b6fc-502a3f2832a0.jfif',

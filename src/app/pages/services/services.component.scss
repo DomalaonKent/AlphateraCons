@@ -220,13 +220,24 @@ $bg:      #0a1628;
 
 .service-desc { font-size: .82rem; color: rgba(255,255,255,0.5); line-height: 1.65; margin-bottom: 16px; }
 
+.service-lists {
+  display: grid;
+  gap: 8px 20px;
+  &.two-col {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    @media (max-width: 480px) { grid-template-columns: 1fr; }
+    .service-features li { font-size: .76rem; }
+  }
+}
+
 .service-features {
   list-style: none; padding: 0; margin: 0;
   display: flex; flex-direction: column; gap: 8px;
   li {
-    display: flex; align-items: center; gap: 8px;
-    font-size: .8rem; color: rgba(255,255,255,0.65);
-    svg { width: 14px; height: 14px; flex-shrink: 0; stroke: $rust-lt; }
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: .8rem; line-height: 1.4; color: rgba(255,255,255,0.65);
+    svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 2px; stroke: $rust-lt; }
   }
 }
 

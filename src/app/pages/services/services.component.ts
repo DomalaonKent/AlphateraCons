@@ -18,12 +18,23 @@ export class ServicesComponent implements OnInit {
   coreServices: ServiceItem[] = [];
   stats: StatItem[] = [];
   industries: IndustryItem[] = [];
+  serviceColumns = new Map<string, string[][]>();
 
   ngOnInit(): void {
     this.commitments  = this.servicesService.getCommitments();
     this.coreServices = this.servicesService.getCoreServices();
     this.stats        = this.servicesService.getStats();
     this.industries   = this.servicesService.getIndustries();
+
+    this.coreServices.forEach(s => {
+      const all = [...s.features, ...(s.extras ?? [])];
+      if (s.extras?.length) {
+        const half = Math.ceil(all.length / 2);
+        this.serviceColumns.set(s.title, [all.slice(0, half), all.slice(half)]);
+      } else {
+        this.serviceColumns.set(s.title, [all]);
+      }
+    });
   }
 
   goToContacts(): void {

@@ -1,6 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import {
   ProjectsService,
   ProjectItem,
@@ -18,6 +18,7 @@ import {
 })
 export class ProjectsComponent implements OnInit {
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private projectsService = inject(ProjectsService);
 
   allProjects: ProjectItem[] = [];
@@ -36,6 +37,12 @@ export class ProjectsComponent implements OnInit {
     this.projectStats     = this.projectsService.getProjectStats();
     this.testimonials     = this.projectsService.getTestimonials();
     this.filterCategories = this.projectsService.getFilterCategories();
+
+    this.route.queryParamMap.subscribe(params => {
+      const id = Number(params.get('project'));
+      const match = this.allProjects.find(p => p.id === id);
+      if (match) this.selectedProject = match;
+    });
   }
 
   applyFilter(category: FilterCategory): void {
@@ -53,6 +60,7 @@ export class ProjectsComponent implements OnInit {
 
   closeProject(): void {
     this.selectedProject = null;
+    this.router.navigate([], { queryParams: { project: null }, queryParamsHandling: 'merge' });
   }
 
   goTo(path: string): void { this.router.navigate([path]); }
