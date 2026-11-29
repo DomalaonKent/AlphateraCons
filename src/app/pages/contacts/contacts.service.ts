@@ -41,8 +41,8 @@ export class ContactsService {
       country: 'Philippines',
       phone: '+63 (961) 616-7332',
       tin: '616-593-756-000',
-      email: 'info@alphatera.com',
-      emailAlt: 'sales@alphatera.com',
+      email: 'info@alphateracs.com',
+      emailAlt: 'info@alphateracs.com',
       hours: 'Monday – Saturday: 8:00 AM – 5:00 PM',
       hoursAlt: 'Sunday: Closed',
       lat: 12.9826047,
@@ -54,7 +54,7 @@ export class ContactsService {
     return [
       {
         question: 'How do I request a quotation?',
-        answer: 'You can fill out our Technical Inquiry Form on this page, call us directly at +63 (961) 616-7332, or email us at sales@alphatera.com. We respond within 24 business hours.'
+        answer: 'You can fill out our Technical Inquiry Form on this page, call us directly at +63 (961) 616-7332, or email us at info@alphateracs.com. We respond within 24 business hours.'
       },
       {
         question: 'Do you offer delivery services?',
