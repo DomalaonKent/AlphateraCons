@@ -17,7 +17,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') respond(false, 'Method not allowed.',
 $in = json_decode(file_get_contents('php://input'), true);
 if (!is_array($in)) respond(false, 'Invalid request.', 400);
 
-// Honeypot
 if (!empty($in['website'])) respond(true, 'OK');
 
 $clean = fn($v, int $max) => mb_substr(trim(strip_tags((string)($v ?? ''))), 0, $max);
@@ -25,9 +24,7 @@ $clean = fn($v, int $max) => mb_substr(trim(strip_tags((string)($v ?? ''))), 0, 
 $name     = $clean($in['name'] ?? '', 120);
 $email    = $clean($in['email'] ?? '', 160);
 $phone    = $clean($in['phone'] ?? '', 40);
-$company  = $clean($in['company'] ?? '', 160);
 $category = $clean($in['category'] ?? '', 80);
-$budget   = $clean($in['budget'] ?? '', 60);
 $message  = mb_substr(trim(strip_tags((string)($in['message'] ?? ''))), 0, 5000);
 $quote    = !empty($in['agree']) ? 1 : 0;
 
@@ -37,7 +34,6 @@ if (preg_match('/[\r\n]/', $name . $email)) respond(false, 'Invalid input.', 422
 
 $ip = $_SERVER['REMOTE_ADDR'] ?? '';
 
-// ───────── 1. DATABASE ─────────
 $dbId = null;
 try {
     $pdo = new PDO(
@@ -46,35 +42,32 @@ try {
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
     );
 
-    // Rate limit: max 5 per IP kada oras
     $st = $pdo->prepare("SELECT COUNT(*) FROM inquiries WHERE ip = ? AND created_at > (NOW() - INTERVAL 1 HOUR)");
     $st->execute([$ip]);
     if ((int)$st->fetchColumn() >= 5) respond(false, 'Too many submissions. Please try again later.', 429);
 
     $st = $pdo->prepare(
-        "INSERT INTO inquiries (name,email,phone,company,category,budget,message,wants_quote,ip)
-         VALUES (?,?,?,?,?,?,?,?,?)"
+        "INSERT INTO inquiries (name,email,phone,category,message,wants_quote,ip)
+         VALUES (?,?,?,?,?,?,?)"
     );
-    $st->execute([$name,$email,$phone,$company,$category,$budget,$message,$quote,$ip]);
+    $st->execute([$name,$email,$phone,$category,$message,$quote,$ip]);
     $dbId = (int)$pdo->lastInsertId();
 } catch (Throwable $e) {
     error_log('[inquiry-db] ' . $e->getMessage());
 }
 
-// ───────── 2. BACKUP FILE ─────────
 $dir = __DIR__ . '/../inquiry-backup';
 if (!is_dir($dir)) @mkdir($dir, 0750, true);
 @file_put_contents(
     $dir . '/inquiries-' . date('Y-m') . '.jsonl',
     json_encode([
         'time' => date('c'), 'ip' => $ip, 'name' => $name, 'email' => $email,
-        'phone' => $phone, 'company' => $company, 'category' => $category,
-        'budget' => $budget, 'message' => $message, 'wants_quote' => $quote,
+        'phone' => $phone, 'category' => $category,
+        'message' => $message, 'wants_quote' => $quote,
     ], JSON_UNESCAPED_UNICODE) . "\n",
     FILE_APPEND | LOCK_EX
 );
 
-// ───────── 3. SMTP (Namecheap Private Email) ─────────
 function smtp_send(array $c, string $to, string $subject, string $html, string $replyTo = '', string $replyName = ''): bool {
     $fp = @stream_socket_client("ssl://{$c['smtp_host']}:{$c['smtp_port']}", $en, $es, 15);
     if (!$fp) { error_log("[smtp] connect failed: $es"); return false; }
@@ -128,7 +121,6 @@ function smtp_send(array $c, string $to, string $subject, string $html, string $
 
 $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
 
-// Email papunta sa company inbox
 $adminHtml = "
 <div style='font-family:Arial,sans-serif;max-width:600px'>
   <h2 style='color:#C0420A'>New Website Inquiry" . ($dbId ? " #$dbId" : '') . "</h2>
@@ -136,9 +128,7 @@ $adminHtml = "
     <tr><td><b>Name</b></td><td>{$e($name)}</td></tr>
     <tr><td><b>Email</b></td><td>{$e($email)}</td></tr>
     <tr><td><b>Phone</b></td><td>{$e($phone)}</td></tr>
-    <tr><td><b>Company</b></td><td>{$e($company)}</td></tr>
     <tr><td><b>Category</b></td><td>{$e($category)}</td></tr>
-    <tr><td><b>Budget (PHP)</b></td><td>{$e($budget)}</td></tr>
     <tr><td><b>Needs quotation</b></td><td>" . ($quote ? 'Yes (24 business hrs)' : 'No') . "</td></tr>
   </table>
   <p><b>Message:</b></p>
@@ -148,7 +138,6 @@ $adminHtml = "
 
 $sentAdmin = smtp_send($cfg, $cfg['notify_to'], "New Inquiry from $name", $adminHtml, $email, $name);
 
-// Auto-reply sa nag-submit
 $userHtml = "
 <div style='font-family:Arial,sans-serif;max-width:600px'>
   <h2 style='color:#0d1b2e'>Thank you, {$e($name)}!</h2>

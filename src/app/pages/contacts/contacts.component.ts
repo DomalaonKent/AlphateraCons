@@ -4,8 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ContactsService, ContactInfo, FaqItem, SocialLink } from './contacts.service';
 
-// Dito ipinapadala ang laman ng form (send-mail.php sa hosting).
-// Habang nag-ng serve (localhost), sa live na website ito ipapadala.
 const MAIL_ENDPOINT =
   typeof window !== 'undefined' && window.location.hostname === 'localhost'
     ? 'https://alphateracs.com/send-mail.php'
@@ -34,12 +32,10 @@ export class ContactsComponent implements OnInit, AfterViewInit, OnDestroy {
     name: '',
     email: '',
     phone: '',
-    company: '',
     category: '',
-    budget: '',
     message: '',
     agree: false,
-    website: ''   // honeypot (nakatago, para sa bots)
+    website: ''   
   };
 
   submitted = false;
@@ -62,7 +58,6 @@ export class ContactsComponent implements OnInit, AfterViewInit, OnDestroy {
   private async loadLeaflet(): Promise<void> {
     if (typeof window === 'undefined') return;
 
-    // Dynamically load Leaflet CSS
     if (!document.getElementById('leaflet-css')) {
       const link = document.createElement('link');
       link.id   = 'leaflet-css';
@@ -157,7 +152,7 @@ export class ContactsComponent implements OnInit, AfterViewInit, OnDestroy {
 
       if (res.ok && data.success) {
         this.submitted = true;
-        this.form = { name:'', email:'', phone:'', company:'', category:'', budget:'', message:'', agree: false, website: '' };
+        this.form = { name:'', email:'', phone:'', category:'', message:'', agree: false, website: '' };
       } else {
         this.errorMsg = data.message || 'Something went wrong. Please try again.';
       }
