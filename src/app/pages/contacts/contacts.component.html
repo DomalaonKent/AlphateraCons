@@ -141,6 +141,11 @@
           <input type="checkbox" id="agree" [(ngModel)]="form.agree" name="agree" />
           <label for="agree">I require a formal quotation within 24 business hours.</label>
         </div>
+        <!-- honeypot: nakatago, bots lang ang pupuno nito -->
+        <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" [(ngModel)]="form.website" />
+
+        <p class="form-error" *ngIf="errorMsg">{{ errorMsg }}</p>
+
         <button type="submit" class="btn-primary" [disabled]="sending">
           <span *ngIf="!sending">SUBMIT SPECIFICATIONS →</span>
           <span *ngIf="sending" class="sending-indicator">

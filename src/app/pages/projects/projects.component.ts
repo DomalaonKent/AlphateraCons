@@ -1,6 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router';
 import {
   ProjectsService,
   ProjectItem,
@@ -18,7 +18,6 @@ import {
 })
 export class ProjectsComponent implements OnInit {
   private router = inject(Router);
-  private route = inject(ActivatedRoute);
   private projectsService = inject(ProjectsService);
 
   allProjects: ProjectItem[] = [];
@@ -29,7 +28,6 @@ export class ProjectsComponent implements OnInit {
 
   activeFilter: FilterCategory = 'All';
   activeTestimonial = 0;
-  selectedProject: ProjectItem | null = null;
 
   ngOnInit(): void {
     this.allProjects      = this.projectsService.getProjects();
@@ -38,11 +36,6 @@ export class ProjectsComponent implements OnInit {
     this.testimonials     = this.projectsService.getTestimonials();
     this.filterCategories = this.projectsService.getFilterCategories();
 
-    this.route.queryParamMap.subscribe(params => {
-      const id = Number(params.get('project'));
-      const match = this.allProjects.find(p => p.id === id);
-      if (match) this.selectedProject = match;
-    });
   }
 
   applyFilter(category: FilterCategory): void {
@@ -55,12 +48,7 @@ export class ProjectsComponent implements OnInit {
   }
 
   openProject(project: ProjectItem): void {
-    this.selectedProject = project;
-  }
-
-  closeProject(): void {
-    this.selectedProject = null;
-    this.router.navigate([], { queryParams: { project: null }, queryParamsHandling: 'merge' });
+    this.router.navigate(['/dashboard/projects', project.id]);
   }
 
   goTo(path: string): void { this.router.navigate([path]); }

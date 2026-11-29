@@ -69,7 +69,9 @@ get visibleTeam() {
   ];
 
   projects = [
-  { id: 1, name: 'Municipal Project', type: 'Commercial Building', image: 'assets/images/6860e008-8d8e-4bcb-b6fc-502a3f2832a0.jfif' },
+  { id: 1, name: 'Evacuation Project', type: 'Evacuation Center', image: 'assets/images/srmain.jpg' },
+   { id: 2, name: 'Road Concreting Project', type: 'Road Concreting', image: 'assets/images/RC1.jpg' },
+  { id: 3, name: 'Solar Lights Project', type: 'Solar Street Lights', image: 'assets/images/SL1.jpg' },
 ];
 
   stats: DashboardStats = { totalOrders: 0, pendingOrders: 0, completedOrders: 0 };
@@ -226,7 +228,7 @@ get visibleTeam() {
   goToProjects(): void  { this.router.navigate(['/dashboard/projects']); }
   openProject(id: number, event?: Event): void {
     event?.preventDefault();
-    this.router.navigate(['/dashboard/projects'], { queryParams: { project: id } });
+    this.router.navigate(['/dashboard/projects', id]);
   }
   goToOurTeam(): void   { this.router.navigate(['/dashboard/our-team']); }
   goToContacts(): void  { this.router.navigate(['/dashboard/contacts']); }

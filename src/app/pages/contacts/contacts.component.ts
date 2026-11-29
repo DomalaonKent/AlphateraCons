@@ -1,8 +1,15 @@
-import { Component, OnInit, OnDestroy, inject, AfterViewInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ContactsService, ContactInfo, FaqItem, SocialLink } from './contacts.service';
+
+// Dito ipinapadala ang laman ng form (send-mail.php sa hosting).
+// Habang nag-ng serve (localhost), sa live na website ito ipapadala.
+const MAIL_ENDPOINT =
+  typeof window !== 'undefined' && window.location.hostname === 'localhost'
+    ? 'https://alphateracs.com/send-mail.php'
+    : '/send-mail.php';
 
 @Component({
   selector: 'app-contacts',
@@ -14,6 +21,7 @@ import { ContactsService, ContactInfo, FaqItem, SocialLink } from './contacts.se
 export class ContactsComponent implements OnInit, AfterViewInit, OnDestroy {
   private router = inject(Router);
   private contactsService = inject(ContactsService);
+  private cdr = inject(ChangeDetectorRef);
 
   contactInfo!: ContactInfo;
   faqs: FaqItem[] = [];
@@ -30,11 +38,13 @@ export class ContactsComponent implements OnInit, AfterViewInit, OnDestroy {
     category: '',
     budget: '',
     message: '',
-    agree: false
+    agree: false,
+    website: ''   // honeypot (nakatago, para sa bots)
   };
 
   submitted = false;
   sending = false;
+  errorMsg = '';
 
   private map: any;
   private L: any;
@@ -131,18 +141,37 @@ export class ContactsComponent implements OnInit, AfterViewInit, OnDestroy {
     this.activeFaq = this.activeFaq === i ? null : i;
   }
 
-  submitForm(): void {
+  async submitForm(): Promise<void> {
     if (!this.form.name || !this.form.email || !this.form.message) return;
-    this.sending = true;
-    setTimeout(() => {
-      this.sending   = false;
-      this.submitted = true;
-      this.form = { name:'', email:'', phone:'', company:'', category:'', budget:'', message:'', agree: false };
-    }, 1800);
+
+    this.sending  = true;
+    this.errorMsg = '';
+
+    try {
+      const res  = await fetch(MAIL_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(this.form)
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (res.ok && data.success) {
+        this.submitted = true;
+        this.form = { name:'', email:'', phone:'', company:'', category:'', budget:'', message:'', agree: false, website: '' };
+      } else {
+        this.errorMsg = data.message || 'Something went wrong. Please try again.';
+      }
+    } catch {
+      this.errorMsg = 'Could not connect. Please check your internet and try again.';
+    } finally {
+      this.sending = false;
+      this.cdr.detectChanges();
+    }
   }
 
   resetForm(): void {
     this.submitted = false;
+    this.errorMsg = '';
   }
 
   goTo(path: string): void { this.router.navigate([path]); }

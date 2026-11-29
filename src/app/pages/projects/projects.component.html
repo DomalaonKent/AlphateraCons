@@ -21,7 +21,7 @@
     <div class="projects-header">
       <div class="projects-title-block">
         <p class="sec-label">FEATURED WORK</p>
-        <h2 class="sec-title">OUR PROJECT PORTFOLIO</h2>
+        <h2 class="sec-title">OUR LATEST PROJECTS</h2>
         <p class="sec-subtitle">
           A showcase of the construction and engineering projects we've
           proudly delivered across the Philippines.
@@ -47,24 +47,12 @@
           <img [src]="p.image" [alt]="p.title" />
           <div class="img-overlay"></div>
           <span class="project-category">{{ p.category }}</span>
-          <span class="project-status" [ngClass]="getStatusClass(p.status)">{{ p.status }}</span>
         </div>
         <div class="project-body">
-          <div class="project-meta">
-            <span class="meta-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 13 8 13s8-7.75 8-13a8 8 0 0 0-8-8z"/></svg>
-              {{ p.location }}
-            </span>
-            <span class="meta-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              {{ p.year }}
-            </span>
-          </div>
           <h3 class="project-title">{{ p.title }}</h3>
           <p class="project-desc">{{ p.description }}</p>
           <div class="project-footer">
-            <span class="project-value">{{ p.value }}</span>
-            <button class="view-btn">VIEW DETAILS →</button>
+            <button class="view-btn" (click)="openProject(p); $event.stopPropagation()">VIEW DETAILS →</button>
           </div>
         </div>
       </div>
@@ -74,49 +62,6 @@
       <p>No projects found in this category.</p>
     </div>
   </section>
-
-  <!-- ══ PROJECT DETAIL MODAL ══ -->
-  <div class="modal-backdrop" *ngIf="selectedProject" (click)="closeProject()">
-    <div class="modal-card" (click)="$event.stopPropagation()">
-      <button class="modal-close" (click)="closeProject()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <div class="modal-img">
-        <img [src]="selectedProject.image" [alt]="selectedProject.title" />
-        <div class="modal-img-overlay"></div>
-        <span class="modal-category">{{ selectedProject.category }}</span>
-        <span class="modal-status" [ngClass]="getStatusClass(selectedProject.status)">{{ selectedProject.status }}</span>
-      </div>
-      <div class="modal-body">
-        <div class="modal-meta">
-          <span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 13 8 13s8-7.75 8-13a8 8 0 0 0-8-8z"/></svg>
-            {{ selectedProject.location }}
-          </span>
-          <span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            {{ selectedProject.year }}
-          </span>
-          <span class="modal-value">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            {{ selectedProject.value }}
-          </span>
-        </div>
-        <h2 class="modal-title">{{ selectedProject.title }}</h2>
-        <p class="modal-desc">{{ selectedProject.description }}</p>
-        <div class="modal-highlights">
-          <h4>PROJECT HIGHLIGHTS</h4>
-          <ul>
-            <li *ngFor="let h of selectedProject.highlights">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-              {{ h }}
-            </li>
-          </ul>
-        </div>
-        <button class="btn-primary" (click)="goToContacts(); closeProject()">REQUEST A QUOTE →</button>
-      </div>
-    </div>
-  </div>
 
   <!-- ══ TESTIMONIALS ══ -->
   <section class="testimonials-sec">

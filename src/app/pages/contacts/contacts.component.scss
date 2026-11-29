@@ -217,6 +217,17 @@ $bg:      #0a1628;
   &:hover { border-color: $rust-lt; color: $rust-lt; }
 }
 
+// HONEYPOT + ERROR
+.hp-field {
+  position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0;
+}
+
+.form-error {
+  margin: 0 0 14px; padding: 10px 14px; border-radius: 4px;
+  background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.35);
+  color: #fca5a5; font-size: .85rem; line-height: 1.5;
+}
+
 // SUCCESS CARD
 .success-card {
   text-align: center; padding: 48px 32px;

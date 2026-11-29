@@ -1,0 +1,71 @@
+<div class="detail-page">
+
+  <!-- ══ TOP BAR ══ -->
+  <div class="detail-top">
+    <button class="back-btn" (click)="goBack()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      BACK TO PROJECTS
+    </button>
+  </div>
+
+  <!-- ══ HEADER ══ -->
+  <section class="detail-header">
+    <div class="badges">
+      <span class="badge badge-cat">{{ category }}</span>
+    </div>
+    <h1 class="detail-title">{{ title }}</h1>
+  </section>
+
+  <!-- ══ GALLERY ══ -->
+  <section class="gallery-sec" (mouseenter)="stopAutoPlay()" (mouseleave)="startAutoPlay()">
+    <div class="gallery-main">
+      <div class="slide" *ngFor="let img of gallery; let i = index" [class.active]="i === activeImage">
+        <div class="main-bg" [style.background-image]="'url(' + img + ')'"></div>
+        <img [src]="img" [alt]="title + ' photo ' + (i + 1)" />
+      </div>
+      <ng-container *ngIf="gallery.length > 1">
+        <button class="g-nav g-prev" (click)="prev()" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="g-nav g-next" (click)="next()" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <span class="g-counter">{{ activeImage + 1 }} / {{ gallery.length }}</span>
+      </ng-container>
+    </div>
+
+    <div class="gallery-thumbs" *ngIf="others.length > 0">
+      <button
+        class="thumb"
+        *ngFor="let item of others"
+        (click)="selectImage(item.index)"
+        [attr.aria-label]="'Show photo ' + (item.index + 1)">
+        <img [src]="item.src" [alt]="title + ' thumbnail ' + (item.index + 1)" />
+      </button>
+    </div>
+  </section>
+
+  <!-- ══ DETAILS ══ -->
+  <section class="detail-body">
+    <div class="detail-main">
+      <p class="sec-label">ABOUT THIS PROJECT</p>
+      <p class="detail-desc">{{ description }}</p>
+
+      <div class="detail-highlights" *ngIf="highlights.length > 0">
+        <h4>PROJECT HIGHLIGHTS</h4>
+        <ul>
+          <li *ngFor="let h of highlights">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            {{ h }}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <aside class="detail-cta">
+      <h3>NEED MATERIALS FOR YOUR PROJECT?</h3>
+      <p>Talk to us and get a quote tailored to your project.</p>
+      <button class="btn-primary" (click)="goToContacts()">REQUEST A QUOTE →</button>
+    </aside>
+  </section>
+</div>

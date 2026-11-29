@@ -4,13 +4,9 @@ export interface ProjectItem {
   id: number;
   title: string;
   category: string;
-  location: string;
-  year: string;
-  status: 'Completed' | 'Ongoing' | 'Upcoming';
   image: string;
   description: string;
   highlights: string[];
-  value: string;
 }
 
 export interface ProjectStatItem {
@@ -37,15 +33,27 @@ export class ProjectsService {
   return [
     {
       id: 1,
-      title: 'Municipal Project',
-      category: 'Commercial',
-      location: 'Prieto Diaz, Sorsogon, Philippines',
-      year: '2024',
-      status: 'Completed',
-      image: 'assets/images/6860e008-8d8e-4bcb-b6fc-502a3f2832a0.jfif',
-      description: 'A commercial development project fully supplied and supported by Alphatera Construction Supply.',
-      highlights: ['Full material supply', 'On-time delivery', 'Quality assured materials', 'End-to-end project support'],
-      value: '₱0'
+      title: 'Evacuation Project',
+      category: 'Infrastructure',
+      image: 'assets/images/SR1.jpg',
+      description: 'An evacuation center constructed by Alphatera Construction Supply, handled from start to finish by our team.',
+      highlights: ['Built by Alphatera', 'Quality assured materials']
+    },
+    {
+      id: 2,
+      title: 'Road Concreting Project',
+      category: 'Infrastructure',
+      image: 'assets/images/RC1.jpg',
+      description: 'A concrete road constructed by Alphatera Construction Supply, handled from start to finish by our team.',
+      highlights: ['Built by Alphatera', 'Quality assured materials']
+    },
+    {
+      id: 3,
+      title: 'Solar Lights Project',
+      category: 'Infrastructure',
+      image: 'assets/images/SL1.jpg',
+      description: 'A solar street light project handled by Alphatera Construction Supply, from the pole foundations to the supply of the light poles.',
+      highlights: ['Built by Alphatera', 'Quality assured materials']
     },
   ];
 }
