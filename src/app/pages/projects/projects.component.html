@@ -14,8 +14,6 @@
     </div>
   </section>
 
-  <!-- stats hidden -->
-
   <!-- ══ PROJECTS GRID ══ -->
   <section class="projects-sec">
     <div class="projects-header">
@@ -44,7 +42,7 @@
         *ngFor="let p of filteredProjects"
         (click)="openProject(p)">
         <div class="project-img">
-          <img [src]="p.image" [alt]="p.title" />
+          <img [src]="p.image" [alt]="p.title" [style.object-position]="p.imagePosition || 'center'" />
           <div class="img-overlay"></div>
           <span class="project-category">{{ p.category }}</span>
         </div>
@@ -63,65 +61,20 @@
     </div>
   </section>
 
-  <!-- ══ TESTIMONIALS ══ -->
-  <section class="testimonials-sec">
-    <div class="testimonials-inner">
-      <div class="testimonials-left">
-        <p class="sec-label">CLIENT TESTIMONIALS</p>
-        <h2 class="testimonials-title">WHAT OUR<br>CLIENTS SAY</h2>
-        <p class="testimonials-sub">
-          We take pride in every relationship built and every project completed.
-          Here's what our partners have to say.
-        </p>
-        <div class="testimonial-dots">
-          <button
-            class="dot"
-            *ngFor="let t of testimonials; let i = index"
-            [class.active]="activeTestimonial === i"
-            (click)="setTestimonial(i)">
-          </button>
-        </div>
-      </div>
-      <div class="testimonial-card">
-        <div class="quote-icon">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-        </div>
-        <p class="testimonial-quote">{{ testimonials[activeTestimonial].quote }}</p>
-        <div class="testimonial-author">
-          <div class="author-avatar">{{ testimonials[activeTestimonial].avatar }}</div>
-          <div class="author-info">
-            <strong>{{ testimonials[activeTestimonial].name }}</strong>
-            <span> {{ testimonials[activeTestimonial].company }}</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  <!-- ══ TRACK RECORD ══ -->
   <section class="cta-sec">
-    <div class="cta-image">
-      <img src="assets/images/9ff36191-a6bf-4bf9-a21a-1ddb342e23d5.jfif" alt="Completed construction project" />
-      <div class="cta-img-overlay"></div>
-    </div>
     <div class="cta-content">
       <p class="sec-label">OUR TRACK RECORD</p>
       <h2 class="cta-title">BUILT ON TRUST,<br>PROVEN BY RESULTS</h2>
       <p class="cta-desc">
-        Every project we take on reflects our commitment to precision, quality,
+          Every project we take on reflects our commitment to precision, quality,
         and on-time delivery. Our portfolio speaks for itself — from infrastructure
-        to commercial developments across the region.
+        to commercial developments across the region. Each one is handled from start
+        to finish by our own team, built with quality assured materials, and carried
+        out with strict attention to safety on site. From the first foundation to the
+        final turnover, we make sure every detail meets the standards our clients
+        expect, so they can count on Alphatera to deliver results that last.
       </p>
-      <div class="cta-stats-row">
-        <div class="cta-stat">
-          <span class="cta-stat-label">Projects Completed</span>
-        </div>
-        <div class="cta-stat">
-          <span class="cta-stat-label">On-Time Delivery</span>
-        </div>
-        <div class="cta-stat">
-          <span class="cta-stat-label">Trusted Clients</span>
-        </div>
-      </div>
     </div>
   </section>
 

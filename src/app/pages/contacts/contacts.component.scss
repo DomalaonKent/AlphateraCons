@@ -406,26 +406,58 @@ $bg:      #0a1628;
 
 // ─── CTA ───────────────────────────────────────────
 .cta-sec {
-  position: relative; min-height: 280px;
-  background: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1400&q=80') center/cover no-repeat;
-  display: flex; align-items: center; justify-content: center; text-align: center;
+  position: relative;
+  background: url('/assets/images/pic.png') center / cover no-repeat, $bg;
   padding: 80px 56px;
+  @media (max-width: 768px) { padding: 56px 24px; }
 }
 
 .cta-overlay {
   position: absolute; inset: 0;
-  background: rgba(10,22,40,0.88);
+  background: linear-gradient(to right, rgba(10,22,40,0.96) 0%, rgba(10,22,40,0.88) 50%);
 }
 
-.cta-content { position: relative; z-index: 2; max-width: 600px; }
+.cta-inner {
+  position: relative; z-index: 2;
+  max-width: 1000px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: center; gap: 64px;
+  @media (max-width: 768px) {
+    flex-direction: column; gap: 32px; text-align: center;
+  }
+}
+
+.cta-logo {
+  flex: 0 0 auto;
+  img {
+    display: block;
+    width: 300px; height: auto;
+    filter:
+      drop-shadow(0 0 1px rgba(255,255,255,0.95))
+      drop-shadow(0 0 1px rgba(255,255,255,0.95))
+      drop-shadow(0 0 14px rgba(255,255,255,0.35))
+      drop-shadow(0 12px 28px rgba(0,0,0,0.5));
+    @media (max-width: 768px) { width: 200px; }
+  }
+}
+
+.cta-content {
+  max-width: 560px;
+  @media (max-width: 768px) {
+    display: flex; flex-direction: column; align-items: center;
+  }
+}
 
 .cta-title {
   font-family: 'Bebas Neue', cursive;
   font-size: 2.8rem; letter-spacing: .05em; color: #fff;
   line-height: 1.1; margin-bottom: 14px;
+  @media (max-width: 768px) { font-size: 2.2rem; }
 }
 
-.cta-desc { font-size: .9rem; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 28px; }
+.cta-desc {
+  font-size: .9rem; color: rgba(255,255,255,0.8);
+  line-height: 1.7; margin-bottom: 28px;
+}
 
 // ─── FOOTER ────────────────────────────────────────
 .footer { background: #070f1c; border-top: 1px solid rgba(255,255,255,0.06); }

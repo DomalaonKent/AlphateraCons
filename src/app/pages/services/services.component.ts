@@ -24,7 +24,6 @@ export class ServicesComponent implements OnInit {
     this.commitments  = this.servicesService.getCommitments();
     this.coreServices = this.servicesService.getCoreServices();
     this.stats        = this.servicesService.getStats();
-    this.industries   = this.servicesService.getIndustries();
 
     this.coreServices.forEach(s => {
       const all = [...s.features, ...(s.extras ?? [])];

@@ -16,7 +16,7 @@ $bg:      #0a1628;
 .hero-section {
   position: relative;
   height: 480px;
-  background: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1400&q=80') center/cover no-repeat;
+  background: url('/assets/images/mainpicproj.png') center/cover no-repeat, $bg;
   display: flex;
   align-items: flex-end;
   padding-bottom: 60px;
@@ -25,7 +25,7 @@ $bg:      #0a1628;
 
 .hero-overlay {
   position: absolute; inset: 0;
-  background: linear-gradient(to right, rgba(10,22,40,0.92) 55%, rgba(10,22,40,0.55));
+  background: linear-gradient(to right, rgba(10,22,40,0.92) 0%, rgba(10,22,40,0.7) 50%, rgba(10,22,40,0.35) 100%);
 }
 
 .hero-content {
@@ -52,52 +52,6 @@ $bg:      #0a1628;
 .hero-subtitle {
   font-size: .95rem; color: rgba(255,255,255,0.65);
   line-height: 1.7; margin-top: 14px; max-width: 520px;
-}
-
-// ─── STATS BAR ─────────────────────────────────────
-.stats-bar {
-  background: $navy2;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-
-.stats-inner {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  @media (max-width: 768px) { grid-template-columns: repeat(2, 1fr); }
-}
-
-.stat-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 28px 32px;
-  border-right: 1px solid rgba(255,255,255,0.06);
-  transition: background .2s;
-  &:last-child { border-right: none; }
-  &:hover { background: rgba(192,66,10,0.05); }
-  @media (max-width: 768px) { padding: 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-}
-
-.stat-icon {
-  width: 42px; height: 42px; flex-shrink: 0;
-  background: rgba(192,66,10,0.12);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  svg { width: 20px; height: 20px; stroke: $rust-lt; }
-}
-
-.stat-text { display: flex; flex-direction: column; }
-
-.stat-value {
-  font-family: 'Bebas Neue', cursive;
-  font-size: 1.9rem; letter-spacing: .06em;
-  color: $rust-lt; line-height: 1;
-}
-
-.stat-label {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: .68rem; font-weight: 700; letter-spacing: .1em;
-  color: rgba(255,255,255,0.4); margin-top: 4px;
 }
 
 // ─── SHARED ────────────────────────────────────────
@@ -203,29 +157,7 @@ $bg:      #0a1628;
   color: rgba(255,255,255,0.75);
 }
 
-.project-status {
-  position: absolute; top: 14px; right: 14px; z-index: 2;
-  padding: 4px 10px; border-radius: 3px;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: .64rem; font-weight: 700; letter-spacing: .12em;
-}
-
-.status-completed { background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
-.status-ongoing   { background: rgba(192,66,10,0.25); color: $rust-lt; border: 1px solid rgba(192,66,10,0.4); }
-.status-upcoming  { background: rgba(99,102,241,0.2); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.3); }
-
 .project-body { padding: 20px 22px 24px; }
-
-.project-meta {
-  display: flex; gap: 16px; margin-bottom: 10px; flex-wrap: wrap;
-}
-
-.meta-item {
-  display: flex; align-items: center; gap: 5px;
-  font-size: .74rem; color: rgba(255,255,255,0.4);
-  font-family: 'Barlow Condensed', sans-serif;
-  svg { width: 12px; height: 12px; stroke: $rust-lt; flex-shrink: 0; }
-}
 
 .project-title {
   font-family: 'Bebas Neue', cursive;
@@ -248,11 +180,6 @@ $bg:      #0a1628;
   padding-top: 14px;
 }
 
-.project-value {
-  font-family: 'Bebas Neue', cursive;
-  font-size: 1.4rem; letter-spacing: .06em; color: $rust-lt;
-}
-
 .view-btn {
   background: transparent; border: none; cursor: pointer;
   font-family: 'Barlow Condensed', sans-serif;
@@ -270,121 +197,19 @@ $bg:      #0a1628;
   font-size: 1rem; letter-spacing: .1em;
 }
 
-.btn-primary {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 13px 28px; background: $rust;
-  border: none; border-radius: 4px; cursor: pointer;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: .82rem; font-weight: 700; letter-spacing: .14em; color: #fff;
-  transition: background .2s, transform .15s;
-  &:hover { background: $rust-lt; transform: translateX(2px); }
-}
-
-// ─── TESTIMONIALS ──────────────────────────────────
-.testimonials-sec {
-  background: $navy2;
-  padding: 80px 56px;
+// ─── TRACK RECORD (CTA) ────────────────────────────
+.cta-sec {
+  background: $navy;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 72px 56px;
   @media (max-width: 768px) { padding: 48px 24px; }
 }
 
-.testimonials-inner {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 56px;
-  align-items: center;
-  @media (max-width: 900px) { grid-template-columns: 1fr; gap: 40px; }
-}
-
-.testimonials-title {
-  font-family: 'Bebas Neue', cursive;
-  font-size: 2.4rem; letter-spacing: .06em; color: #fff;
-  line-height: 1.05; margin-bottom: 14px;
-}
-
-.testimonials-sub {
-  font-size: .88rem; color: rgba(255,255,255,0.45);
-  line-height: 1.7; margin-bottom: 28px;
-}
-
-.testimonial-dots {
-  display: flex; gap: 8px;
-}
-
-.dot {
-  width: 10px; height: 10px; border-radius: 50%;
-  border: none; cursor: pointer;
-  background: rgba(255,255,255,0.2);
-  transition: all .2s; padding: 0;
-  &.active { background: $rust-lt; width: 28px; border-radius: 5px; }
-}
-
-.testimonial-card {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 10px;
-  padding: 36px;
-  transition: border-color .2s;
-  &:hover { border-color: rgba(192,66,10,0.25); }
-}
-
-.quote-icon {
-  width: 40px; height: 40px; margin-bottom: 20px;
-  color: $rust;
-  opacity: 0.6;
-  svg { width: 100%; height: 100%; }
-}
-
-.testimonial-quote {
-  font-size: .95rem; color: rgba(255,255,255,0.75);
-  line-height: 1.75; font-style: italic;
-  margin-bottom: 24px;
-}
-
-.testimonial-author {
-  display: flex; align-items: center; gap: 14px;
-  border-top: 1px solid rgba(255,255,255,0.07);
-  padding-top: 20px;
-}
-
-.author-avatar {
-  width: 44px; height: 44px; border-radius: 50%;
-  background: $rust;
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'Bebas Neue', cursive;
-  font-size: 1.1rem; color: #fff; flex-shrink: 0;
-}
-
-.author-info {
-  strong {
-    display: block;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: .88rem; font-weight: 700; letter-spacing: .06em;
-    color: #fff;
-  }
-  span {
-    font-size: .76rem; color: rgba(255,255,255,0.4);
-  }
-}
-
-// ─── CTA ───────────────────────────────────────────
-.cta-sec {
-  display: flex; align-items: stretch; min-height: 280px;
-  @media (max-width: 768px) { flex-direction: column; }
-}
-
-.cta-image {
-  flex: 0 0 42%; position: relative; overflow: hidden;
-  margin-left: 56px;
-  img { width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 768px) { flex: none; height: 220px; margin-left: 0; }
-}
-
-.cta-img-overlay { position: absolute; inset: 0; background: rgba(10,22,40,0.4); }
-
 .cta-content {
-  flex: 1; background: $navy; padding: 56px;
-  display: flex; flex-direction: column; justify-content: center;
-  @media (max-width: 768px) { padding: 40px 24px; }
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .cta-title {
@@ -393,45 +218,9 @@ $bg:      #0a1628;
   line-height: 1.1; margin-bottom: 14px;
 }
 
-.cta-desc { font-size: .88rem; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 28px; }
-
-.cta-stats-row {
-  display: flex; gap: 32px; flex-wrap: wrap;
-}
-
-.cta-stat {
-  display: flex; flex-direction: column; gap: 4px;
-}
-
-.cta-stat-value {
-  font-family: 'Bebas Neue', cursive;
-  font-size: 2rem; color: #E05520; letter-spacing: .05em; line-height: 1;
-}
-
-.cta-stat-label {
-  font-size: 0.72rem; color: rgba(255,255,255,0.45);
-  letter-spacing: 0.1em; text-transform: uppercase;
-}
-
-.cta-actions {
-  display: flex; gap: 12px; flex-wrap: wrap;
-}
-
-.cta-actions {
-  display: flex; gap: 12px; flex-wrap: wrap;
-}
-
-.btn-outline {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 13px 22px;
-  background: transparent;
-  border: 1.5px solid rgba(255,255,255,0.25);
-  border-radius: 4px; cursor: pointer;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: .82rem; font-weight: 700; letter-spacing: .14em;
-  color: rgba(255,255,255,0.7);
-  transition: all .2s;
-  &:hover { border-color: $rust-lt; color: $rust-lt; }
+.cta-desc {
+  font-size: .88rem; color: rgba(255,255,255,0.5);
+  line-height: 1.7; max-width: 640px;
 }
 
 // ─── FOOTER ────────────────────────────────────────
@@ -447,12 +236,6 @@ $bg:      #0a1628;
 
 .footer-brand {
   .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-  .logo-icon {
-    width: 36px; height: 36px; border-radius: 8px;
-    background: $rust; color: #fff;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Bebas Neue', cursive; font-size: 1.3rem; flex-shrink: 0;
-  }
   strong { display: block; font-family: 'Bebas Neue', cursive; font-size: 1.05rem; letter-spacing: .1em; color: #fff; }
   small { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: .55rem; font-weight: 700; letter-spacing: .15em; color: $rust-lt; }
   p { font-size: .8rem; color: rgba(255,255,255,0.35); line-height: 1.6; }

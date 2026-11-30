@@ -74,6 +74,29 @@ $bg:      #0a1628;
   &.center { text-align: center; }
 }
 
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 28px; background: $rust;
+  border: none; border-radius: 4px; cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .82rem; font-weight: 700; letter-spacing: .14em; color: #fff;
+  transition: background .2s, transform .15s;
+  &:hover { background: $rust-lt; transform: translateX(2px); }
+}
+
+.btn-outline {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 22px;
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 4px; cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .78rem; font-weight: 700; letter-spacing: .12em;
+  color: rgba(255,255,255,0.8);
+  transition: all .2s;
+  &:hover { border-color: $rust-lt; color: $rust-lt; }
+}
+
 // ─── COMMITMENT ────────────────────────────────────
 .commitment-sec {
   background: $navy2;
@@ -153,76 +176,67 @@ $bg:      #0a1628;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   margin-top: 40px;
+  align-items: stretch;
   @media (max-width: 1100px) { grid-template-columns: repeat(2, 1fr); }
   @media (max-width: 600px)  { grid-template-columns: 1fr; }
 }
 
 .service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   background: $navy2;
+  border: 1px solid rgba(255,255,255,0.06);
   border-radius: 10px;
   overflow: hidden;
-  transition: transform .25s, box-shadow .25s;
-  &:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+
+  &::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 56px; height: 3px;
+    background: $rust-lt;
+    transition: width .35s ease;
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    border-color: rgba(192,66,10,0.35);
+    &::before { width: 100%; }
+    .service-icon { background: $rust; border-color: $rust; svg { stroke: #fff; } }
+  }
 }
 
-.service-img {
-  position: relative; height: 200px; overflow: hidden;
-  img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.service-body {
+  position: relative;
+  flex: 1;
+  padding: 32px 26px 28px;
 }
-
-.service-card:hover .service-img img { transform: scale(1.06); }
-
-.img-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(to bottom, rgba(10,22,40,0.3), rgba(10,22,40,0.7));
-}
-
-.service-body { padding: 20px 22px 24px; }
 
 .service-icon {
-  width: 40px; height: 40px;
-  background: rgba(192,66,10,0.15);
-  border: 1px solid rgba(192,66,10,0.3);
-  border-radius: 8px;
+  width: 56px; height: 56px;
+  background: rgba(192,66,10,0.12);
+  border: 1.5px solid rgba(224,85,32,0.5);
+  border-radius: 12px;
   display: flex; align-items: center; justify-content: center;
-  margin-bottom: 14px;
-  svg { width: 20px; height: 20px; stroke: $rust-lt; }
-}
-
-.service-icon-circle {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 2px solid rgba(224, 85, 32, 0.5);
-  box-shadow: 0 0 0 4px rgba(192, 66, 10, 0.12);
-  margin-bottom: 14px;
-  flex-shrink: 0;
-}
-
-.service-icon-img {
-  width: 56px;
-  height: 56px;
-  object-fit: cover;
-  display: block;
-  border-radius: 50%;
-  transition: transform 0.35s ease;
-}
-
-.service-card:hover .service-icon-img {
-  transform: scale(1.08);
+  margin-bottom: 20px;
+  transition: background .25s, border-color .25s;
+  svg { width: 26px; height: 26px; stroke: $rust-lt; transition: stroke .25s; }
 }
 
 .service-name {
   font-family: 'Bebas Neue', cursive;
-  font-size: 1.25rem; letter-spacing: .06em; color: #fff; margin-bottom: 10px;
+  font-size: 1.35rem; letter-spacing: .06em; color: #fff; margin-bottom: 10px;
 }
 
-.service-desc { font-size: .82rem; color: rgba(255,255,255,0.5); line-height: 1.65; margin-bottom: 16px; }
+.service-desc { font-size: .82rem; color: rgba(255,255,255,0.5); line-height: 1.65; margin-bottom: 18px; }
 
 .service-lists {
   display: grid;
   gap: 8px 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.07);
   &.two-col {
     grid-template-columns: 1fr 1fr;
     align-items: start;
@@ -241,160 +255,195 @@ $bg:      #0a1628;
   }
 }
 
-// ─── WHY CHOOSE ────────────────────────────────────
-.why-sec {
-  background: $navy2;
-  padding: 80px 56px;
-  display: flex; align-items: center; gap: 64px;
-  @media (max-width: 900px) { flex-direction: column; gap: 40px; padding: 48px 24px; }
+// ─── HOW IT WORKS ──────────────────────────────────
+.process-sec {
+  background:
+    radial-gradient(ellipse at 90% 100%, rgba(192,66,10,0.16) 0%, transparent 55%),
+    $navy2;
+  padding: 88px 56px;
+  @media (max-width: 768px) { padding: 56px 24px; }
 }
 
-.why-left { flex: 0 0 300px; }
+.process-layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 72px;
+  @media (max-width: 1000px) { flex-direction: column; gap: 40px; }
+}
 
-.why-title {
+.process-intro {
+  flex: 0 0 340px;
+  @media (min-width: 1001px) { position: sticky; top: 40px; }
+}
+
+.process-heading {
   font-family: 'Bebas Neue', cursive;
-  font-size: 2.6rem; letter-spacing: .06em; color: #fff;
-  line-height: 1.05; margin-bottom: 16px;
+  font-size: 3rem; letter-spacing: .06em; color: #fff;
+  line-height: 1.05; margin-bottom: 18px;
+  @media (max-width: 768px) { font-size: 2.4rem; }
 }
 
-.why-desc { font-size: .88rem; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 24px; }
+.process-accent { color: $rust-lt; }
 
-.btn-outline {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 11px 22px;
-  background: transparent;
-  border: 1.5px solid rgba(255,255,255,0.3);
-  border-radius: 4px; cursor: pointer;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: .78rem; font-weight: 700; letter-spacing: .12em;
-  color: rgba(255,255,255,0.8);
-  transition: all .2s;
-  &:hover { border-color: $rust-lt; color: $rust-lt; }
+.process-lead {
+  font-size: .9rem; color: rgba(255,255,255,0.55);
+  line-height: 1.75; margin-bottom: 28px;
 }
 
-.stats-grid {
+// ─── TIMELINE ──────────────────────────────────────
+.timeline {
   flex: 1;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  @media (max-width: 900px) { grid-template-columns: repeat(2, 1fr); width: 100%; }
+  display: flex; flex-direction: column; gap: 20px;
 }
 
-.stat-card {
-  text-align: center; padding: 28px 16px;
+.timeline-item {
+  position: relative;
+  display: flex; align-items: flex-start; gap: 22px;
+  cursor: default;
+
+  // base na linya papunta sa susunod na step
+  &::before {
+    content: '';
+    position: absolute;
+    top: 56px; left: 27px;
+    width: 2px;
+    height: calc(100% - 56px + 20px);
+    background: rgba(224,85,32,0.18);
+  }
+
+  // orange na pumupuno sa linya kapag hina-hover
+  &::after {
+    content: '';
+    position: absolute;
+    top: 56px; left: 27px;
+    width: 2px;
+    height: calc(100% - 56px + 20px);
+    background: linear-gradient(to bottom, $rust-lt, $rust);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform .5s ease;
+  }
+
+  &:last-child::before,
+  &:last-child::after { display: none; }
+
+  &:hover {
+    &::after { transform: scaleY(1); }
+
+    .timeline-icon {
+      background: $rust; border-color: $rust;
+      animation: timeline-pulse 1.4s ease-out infinite;
+      svg { stroke: #fff; transform: scale(1.18) rotate(-8deg); }
+    }
+
+    .timeline-card {
+      transform: translateX(10px);
+      border-color: rgba(192,66,10,0.45);
+      background: rgba(192,66,10,0.08);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.35);
+      &::before { transform: scaleY(1); }
+    }
+
+    .timeline-title { color: $rust-lt; }
+  }
+}
+
+.timeline-icon {
+  position: relative; z-index: 1;
+  flex: 0 0 56px; width: 56px; height: 56px;
+  background: $navy;
+  border: 2px solid rgba(224,85,32,0.6);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 6px $navy2;
+  transition: background .25s, border-color .25s;
+  svg {
+    width: 24px; height: 24px; stroke: $rust-lt;
+    transition: stroke .25s, transform .35s ease;
+  }
+}
+
+@keyframes timeline-pulse {
+  0%   { box-shadow: 0 0 0 6px $navy2, 0 0 0 6px  rgba(224,85,32,0.55); }
+  100% { box-shadow: 0 0 0 6px $navy2, 0 0 0 24px rgba(224,85,32,0); }
+}
+
+.timeline-card {
+  position: relative;
+  flex: 1;
+  padding: 22px 26px 22px 30px;
   background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 8px;
-  transition: border-color .2s;
-  &:hover { border-color: rgba(192,66,10,0.4); }
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform .3s ease, border-color .3s, background .3s, box-shadow .3s;
+
+  // orange na bar sa kaliwang gilid
+  &::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: $rust-lt;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform .4s ease;
+  }
 }
 
-.stat-icon { margin: 0 auto 10px; svg { width: 24px; height: 24px; stroke: $rust-lt; } }
-
-.stat-value {
-  display: block;
-  font-family: 'Bebas Neue', cursive;
-  font-size: 2.2rem; letter-spacing: .06em; color: $rust-lt; line-height: 1;
-}
-
-.stat-label {
-  display: block;
+.timeline-title {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: .72rem; font-weight: 600; letter-spacing: .1em;
-  color: rgba(255,255,255,0.45); margin-top: 6px;
+  font-size: 1rem; font-weight: 700; letter-spacing: .14em;
+  color: #fff; margin-bottom: 8px;
+  transition: color .25s;
 }
 
-// ─── INDUSTRIES ────────────────────────────────────
-.industries-sec {
-  background: $bg;
-  padding: 80px 56px;
-  @media (max-width: 768px) { padding: 48px 24px; }
+.timeline-text {
+  font-size: .85rem; color: rgba(255,255,255,0.55);
+  line-height: 1.7; margin: 0;
 }
 
-.industries-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px; margin-top: 32px;
-  @media (max-width: 900px) { grid-template-columns: repeat(3, 1fr); }
-  @media (max-width: 580px) { grid-template-columns: repeat(2, 1fr); }
-}
-
-.industry-card {
-  position: relative; height: 160px;
-  border-radius: 8px; overflow: hidden; cursor: pointer;
-  img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
-  &:hover img { transform: scale(1.08); }
-  &:hover .ind-overlay { background: linear-gradient(to top, rgba(192,66,10,0.7), rgba(10,22,40,0.3)); }
-}
-
-.ind-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(10,22,40,0.8), rgba(10,22,40,0.2));
-  transition: background .3s;
-}
-
-.ind-label {
-  position: absolute; bottom: 14px; left: 0; right: 0;
-  text-align: center;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: .72rem; font-weight: 700; letter-spacing: .14em;
-  color: #fff; z-index: 2;
+@media (prefers-reduced-motion: reduce) {
+  .timeline-item,
+  .timeline-item *,
+  .timeline-item::after { transition: none !important; animation: none !important; }
 }
 
 // ─── CTA ───────────────────────────────────────────
 .cta-sec {
-  display: flex; align-items: stretch; min-height: 280px;
-  @media (max-width: 768px) { flex-direction: column; }
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(192,66,10,0.22) 0%, transparent 60%),
+    $navy;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 88px 56px;
+  text-align: center;
+  @media (max-width: 768px) { padding: 56px 24px; }
 }
 
-.cta-image {
-  flex: 0 0 42%; position: relative; overflow: hidden;
-  margin-left: 56px;
-  img { width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 768px) { flex: none; height: 220px; margin-left: 0; }
-}
-
-.cta-img-overlay { position: absolute; inset: 0; background: rgba(10,22,40,0.4); }
-
-.cta-content {
-  flex: 1; background: $navy2; padding: 56px;
-  display: flex; flex-direction: column; justify-content: center;
-  @media (max-width: 768px) { padding: 40px 24px; }
+.cta-inner {
+  max-width: 720px;
+  margin: 0 auto;
 }
 
 .cta-title {
   font-family: 'Bebas Neue', cursive;
-  font-size: 2.4rem; letter-spacing: .05em; color: #fff;
-  line-height: 1.1; margin-bottom: 14px;
+  font-size: 3rem; letter-spacing: .05em; color: #fff;
+  line-height: 1.08; margin-bottom: 16px;
+  @media (max-width: 768px) { font-size: 2.3rem; }
 }
 
-.cta-desc { font-size: .88rem; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 24px; }
+.cta-accent { color: $rust-lt; }
 
-.cta-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-
-.cta-tags {
-  display: flex; flex-wrap: wrap; gap: 10px;
-  span {
-    padding: 6px 14px;
-    border: 1px solid rgba(224, 85, 32, 0.45);
-    color: rgba(255,255,255,0.65);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    border-radius: 3px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600;
-    background: rgba(224, 85, 32, 0.08);
-  }
+.cta-desc {
+  font-size: .92rem; color: rgba(255,255,255,0.6);
+  line-height: 1.75; margin: 0 auto 32px; max-width: 560px;
 }
 
-.btn-primary {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 13px 28px; background: $rust;
-  border: none; border-radius: 4px; cursor: pointer;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: .82rem; font-weight: 700; letter-spacing: .14em; color: #fff;
-  transition: background .2s, transform .15s; align-self: flex-start;
-  &:hover { background: $rust-lt; transform: translateX(2px); }
+.cta-actions {
+  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  .btn-primary { padding: 14px 30px; }
+  .btn-outline { padding: 12.5px 26px; }
 }
 
 // ─── FOOTER ────────────────────────────────────────
@@ -410,12 +459,6 @@ $bg:      #0a1628;
 
 .footer-brand {
   .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-  .logo-icon {
-    width: 36px; height: 36px; border-radius: 8px;
-    background: $rust; color: #fff;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Bebas Neue', cursive; font-size: 1.3rem; flex-shrink: 0;
-  }
   strong { display: block; font-family: 'Bebas Neue', cursive; font-size: 1.05rem; letter-spacing: .1em; color: #fff; }
   small { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: .55rem; font-weight: 700; letter-spacing: .15em; color: $rust-lt; }
   p { font-size: .8rem; color: rgba(255,255,255,0.35); line-height: 1.6; }

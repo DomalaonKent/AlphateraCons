@@ -49,52 +49,6 @@
     </div>
   </section>
 
-  <!-- OUR CAPABILITIES CAROUSEL -->
-  <section class="capabilities-section">
-    <p class="section-label orange">OUR CAPABILITIES</p>
-    <div class="carousel-wrapper">
-
-      <button class="carousel-btn prev" (click)="prevSlide(); stopAutoSlide(); startAutoSlide()">
-        &#8249;
-      </button>
-
-      <div class="carousel-track-container">
-        <div class="carousel-track" [style.transform]="'translateX(-' + (activeSlide * 100) + '%)'">
-          <div class="carousel-slide" *ngFor="let cap of capabilities">
-            <div class="cap-image-wrapper">
-              <img [src]="cap.image" [alt]="cap.title" />
-              <div class="cap-overlay"></div>
-            </div>
-            <div class="cap-content">
-              <div class="cap-icon-wrapper">
-                <img class="cap-icon-img" [src]="cap.iconImage" [alt]="cap.title" />
-              </div>
-              <h3>{{ cap.title }}</h3>
-              <p>{{ cap.description }}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <button class="carousel-btn next" (click)="nextSlide(); stopAutoSlide(); startAutoSlide()">
-        &#8250;
-      </button>
-
-    </div>
-
-    <div class="carousel-dots">
-      <span
-        class="dot"
-        *ngFor="let cap of capabilities; let i = index"
-        [class.active]="i === activeSlide"
-        (click)="goToSlide(i)">
-      </span>
-    </div>
-  </section>
-
-<!-- stats hidden -->
-
-
   <!-- MISSION & VISION -->
   <section class="mv-section">
     <div class="mv-grid">
@@ -128,6 +82,72 @@
       </div>
     </div>
   </section>
+
+  <!-- LICENSES & ACCREDITATIONS -->
+  <section class="licenses-section">
+    <p class="section-label orange">LICENSES &amp; ACCREDITATIONS</p>
+    <h2 class="licenses-title">Registered. Licensed. Accredited.</h2>
+    <p class="licenses-sub">
+      Alphatera Construction Supply operates in compliance with Philippine government
+      regulations and holds the following registrations and credentials.
+    </p>
+
+    <div class="licenses-grid">
+      <div
+        class="license-card"
+        *ngFor="let lic of licenses; let i = index"
+        (click)="openCert(i)"
+        (keydown.enter)="openCert(i)"
+        tabindex="0"
+        role="button">
+
+        <div class="lc-logo">
+          <img
+            *ngIf="!lic.logoFailed"
+            [src]="lic.logo"
+            [alt]="lic.issuer + ' logo'"
+            (error)="lic.logoFailed = true" />
+          <span *ngIf="lic.logoFailed" class="lc-logo-fallback">{{ lic.issuer }}</span>
+        </div>
+
+        <span class="lc-divider"></span>
+
+        <div class="lc-info">
+          <h4>{{ lic.issuer }}</h4>
+          <p>{{ lic.subtitle }}</p>
+          <strong *ngIf="lic.idValue">{{ lic.idValue }}</strong>
+        </div>
+
+        <span class="lc-btn">
+          View Details
+          <i class="lc-arrow">→</i>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATE MODAL -->
+  <div class="cert-modal" *ngIf="selected as sel" (click)="closeCert()">
+    <div class="cert-dialog" (click)="$event.stopPropagation()">
+            <div class="cert-head">
+        <div>
+          <span class="cert-issuer">{{ sel.issuer }}</span>
+          <h3>{{ sel.title }}</h3>
+          <p>{{ sel.validText }}</p>
+        </div>
+        <button class="cert-close" (click)="closeCert()" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="cert-frame">
+        <iframe [src]="sel.preview" title="Certificate"></iframe>
+      </div>
+
+      <div class="cert-actions">
+        <a class="cert-open" [href]="sel.file" target="_blank" rel="noopener">View Full Certificate</a>
+        <button class="cert-secondary" (click)="closeCert()">Close</button>
+      </div>
+    </div>
+  </div>
 
   <!-- FOOTER -->
   <footer class="footer">

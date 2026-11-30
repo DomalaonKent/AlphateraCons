@@ -46,8 +46,7 @@
       </div>
       <div>
         <span class="info-label">EMAIL US</span>
-        <p>{{ contactInfo?.email }}</p>
-        <p>{{ contactInfo?.emailAlt }}</p>
+        <p>{{ contactInfo?.email }}</p> 
         <p class="info-sub">We reply within 24 business hours</p>
       </div>
     </div>
@@ -59,7 +58,6 @@
         <span class="info-label">BUSINESS HOURS</span>
         <p>{{ contactInfo?.hours }}</p>
         <p>{{ contactInfo?.hoursAlt }}</p>
-        <p class="info-sub">Walk-ins welcome</p>
       </div>
     </div>
   </section>
@@ -204,39 +202,22 @@
     </div>
   </section>
 
-  <!-- ══ SOCIAL / FOLLOW ══ -->
-  <section class="social-sec">
-    <div class="social-inner">
-      <div class="social-text">
-        <p class="sec-label">STAY CONNECTED</p>
-        <h2 class="social-title">FOLLOW US ON<br>SOCIAL MEDIA</h2>
-        <p>Get the latest updates on our projects, materials, and promotions.</p>
-      </div>
-      <div class="social-links">
-        <a
-          class="social-card"
-          *ngFor="let s of socialLinks"
-          [href]="s.url"
-          target="_blank">
-          <div class="social-icon" [innerHTML]="s.icon"></div>
-          <span>{{ s.name }}</span>
-          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ CTA ══ -->
+   <!-- ══ CTA ══ -->
   <section class="cta-sec">
     <div class="cta-overlay"></div>
-    <div class="cta-content">
-      <p class="sec-label">READY TO BUILD?</p>
-      <h2 class="cta-title">LET'S START YOUR<br>PROJECT TODAY</h2>
-      <p class="cta-desc">
-        Trusted by hundreds of engineers and contractors across the Philippines.
-        Quality materials, fast delivery, expert support.
-      </p>
-      <button class="btn-primary" (click)="goToServices()">EXPLORE OUR SERVICES →</button>
+    <div class="cta-inner">
+      <div class="cta-logo">
+        <img src="assets/images/logo.png" alt="Alphatera Construction Supply" />
+      </div>
+      <div class="cta-content">
+        <p class="sec-label">READY TO BUILD?</p>
+        <h2 class="cta-title">LET'S START YOUR<br>PROJECT TODAY</h2>
+        <p class="cta-desc">
+          Trusted by hundreds of engineers and contractors across the Philippines.
+          Quality materials, fast delivery, expert support.
+        </p>
+        <button class="btn-primary" (click)="goToServices()">EXPLORE OUR SERVICES →</button>
+      </div>
     </div>
   </section>
 

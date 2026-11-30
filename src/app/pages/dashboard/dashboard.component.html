@@ -84,80 +84,182 @@
         </div>
       </section>
 
-      <div class="stats-bar" style="display:none"></div>
+            <!-- LICENSE BAND -->
+      <section class="lic-band">
+        <div class="lic-wave lic-wave-top" aria-hidden="true">
+          <svg viewBox="0 0 1440 36" preserveAspectRatio="none">
+            <path d="M0 36V18C240 6 480 2 720 12C960 22 1200 22 1440 8V36Z" fill="#fff"/>
+            <path d="M0 18C240 6 480 2 720 12C960 22 1200 22 1440 8" fill="none" stroke="#E05520" stroke-width="4" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
 
-      <section id="about" class="about-sec">
-        <div class="about-imgs">
-          <!-- MAIN image: CONSMAT.avif -->
-          <div class="aimg aimg-main">
-            <img src="assets/images/group.jpg" alt="Group" />
+        <div class="lic-main">
+          <div class="lic-body">
+            <div class="lic-heading">
+              <span class="lic-line"></span>
+              <div class="lic-heading-text">
+                <span class="lic-strip-tag">LICENSED &amp; REGISTERED</span>
+                <strong>Government-Accredited Contractor</strong>
+              </div>
+              <span class="lic-line"></span>
+            </div>
+
+            <div class="lic-row" (click)="goToAbout()" role="button" tabindex="0" (keydown.enter)="goToAbout()">
+              <div class="lic-item">
+                <div class="lic-logo"><img src="assets/logos/pcab.png" alt="PCAB" /></div>
+                <div class="lic-meta">
+                  <strong>PCAB</strong>
+                  <span>License No. 60402</span>
+                </div>
+              </div>
+
+              <span class="lic-divider"></span>
+
+              <div class="lic-item">
+                <div class="lic-logo philgeps"><img src="assets/logos/philgeps.png" alt="PhilGEPS" /></div>
+                <div class="lic-meta">
+                  <strong>PhilGEPS</strong>
+                  <span>Platinum Member</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lic-wave lic-wave-bottom" aria-hidden="true">
+            <svg viewBox="0 0 1440 30" preserveAspectRatio="none">
+              <path d="M0 30V16C240 26 480 30 720 22C960 14 1200 6 1440 16V30Z" fill="#111d33"/>
+              <path d="M0 16C240 26 480 30 720 22C960 14 1200 6 1440 16" fill="none" stroke="#E05520" stroke-width="3" vector-effect="non-scaling-stroke"/>
+            </svg>
           </div>
         </div>
-        <div class="about-text">
-          <p class="sec-tag">ABOUT US</p>
-          <h2 class="sec-title">ABOUT ALPHATERA</h2>
-          <p class="about-desc">Alphatera Construction Supply provides quality materials, equipment, and support for construction projects of all sizes.</p>
-          <div class="pillars">
-            <div class="pillar">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </section>
+
+            <section id="about" class="about-sec">
+        <span class="ab-stripe ab-stripe-1" aria-hidden="true"></span>
+        <span class="ab-stripe ab-stripe-2" aria-hidden="true"></span>
+
+        <div class="ab-photo">
+          <div class="ab-photo-frame">
+            <img src="assets/images/group.jpg" alt="Alphatera team" />
+          </div>
+        </div>
+
+        <div class="ab-text">
+          <p class="ab-tag">ABOUT US</p>
+          <h2 class="ab-title">ABOUT <span>ALPHATERA</span></h2>
+          <p class="ab-desc">
+            Alphatera Construction Supply provides quality materials, equipment,
+            and support for construction projects of all sizes.
+          </p>
+
+          <div class="ab-pillars">
+            <div class="ab-pillar">
+              <div class="ab-pillar-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
               <span>Quality Materials</span>
             </div>
-            <div class="pillar">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <div class="ab-pillar">
+              <div class="ab-pillar-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              </div>
               <span>Fast Delivery</span>
             </div>
-            <div class="pillar">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <div class="ab-pillar">
+              <div class="ab-pillar-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
               <span>Affordable Pricing</span>
             </div>
-            <div class="pillar">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div class="ab-pillar">
+              <div class="ab-pillar-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
               <span>Trusted Service</span>
             </div>
           </div>
-          <button class="btn-primary" (click)="goToContacts()">LEARN MORE &rarr;</button>
+
+          <button class="btn-primary ab-btn" (click)="goToContacts()">LEARN MORE &rarr;</button>
         </div>
       </section>
 
-      <!-- ══ SERVICES ══ -->
+           <!-- ══ SERVICES ══ -->
       <section id="services" class="services-sec">
-        <p class="sec-tag light">OUR SERVICES</p>
-        <h2 class="sec-title light">WHAT WE OFFER</h2>
+        <div class="svc-head">
+          <p class="sec-tag light">OUR SERVICES</p>
+          <h2 class="sec-title light">WHAT WE OFFER</h2>
+          <p class="svc-lead">Everything your project needs, from materials and equipment to delivery and technical support.</p>
+        </div>
+
         <div class="svc-grid">
-          <div class="svc-card" *ngFor="let s of services">
-            <!-- Real photo from s.img -->
-            <div class="svc-img">
-              <img [src]="s.img" [alt]="s.name" />
+          <div class="svc-card" *ngFor="let s of services; let i = index"
+               (click)="goToServices()" role="link" tabindex="0" (keydown.enter)="goToServices()">
+
+            <div class="svc-icon" [ngSwitch]="i">
+              <!-- Material Supply -->
+              <svg *ngSwitchCase="0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+              </svg>
+              <!-- Equipment Rental -->
+              <svg *ngSwitchCase="1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+              <!-- Delivery Services -->
+              <svg *ngSwitchCase="2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+              </svg>
+              <!-- Project Support -->
+              <svg *ngSwitchCase="3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/>
+              </svg>
+              <!-- Site Consultation -->
+              <svg *ngSwitchCase="4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>
+              </svg>
+              <!-- fallback kung dumami ang services -->
+              <svg *ngSwitchDefault viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/><polyline points="9 12 11 14 15 10"/>
+              </svg>
             </div>
-            <div class="svc-icon-wrap" [innerHTML]="s.icon"></div>
+
             <h3 class="svc-name">{{ s.name }}</h3>
             <p class="svc-desc">{{ s.desc }}</p>
+            <span class="svc-more">LEARN MORE <i>&rarr;</i></span>
           </div>
         </div>
       </section>
 
-      <!-- ══ PROJECTS ══ -->
+            <!-- ══ PROJECTS ══ -->
       <section id="projects" class="projects-sec">
-        <p class="sec-tag">OUR PROJECTS</p>
-        <div class="proj-header-row">
-          <h2 class="sec-title">LATEST PROJECTS</h2>
-          <button class="btn-ghost-sm" (click)="goToProjects()">VIEW ALL PROJECTS &rarr;</button>
+        <div class="pj-header">
+          <div class="pj-title-block">
+            <p class="sec-tag">FEATURED WORK</p>
+            <h2 class="sec-title">OUR LATEST PROJECTS</h2>
+            <p class="pj-sub">
+              A showcase of the construction and engineering projects we've
+              proudly delivered across the Philippines.
+            </p>
+          </div>
+          <button class="btn-ghost-sm pj-viewall" (click)="goToProjects()">VIEW ALL PROJECTS &rarr;</button>
         </div>
-        <div class="proj-grid">
-          <div class="proj-card" *ngFor="let p of projects">
-            <div class="proj-img">
-              <img [src]="p.image" [alt]="p.name" style="width:100%;height:100%;object-fit:cover;" />
+
+        <div class="pj-grid">
+          <div class="pj-card" *ngFor="let p of projects" (click)="openProject(p.id, $event)">
+            <div class="pj-img">
+              <img [src]="p.image" [alt]="p.title" [style.object-position]="p.imagePosition || 'center'" />
+              <div class="pj-overlay"></div>
+              <span class="pj-cat">{{ p.category }}</span>
             </div>
-            <div class="proj-info">
-              <h3 class="proj-name">{{ p.name }}</h3>
-              <p class="proj-type">{{ p.type }}</p>
-              <a class="proj-link" href="#" (click)="openProject(p.id, $event)">VIEW PROJECT &rarr;</a>
+            <div class="pj-body">
+              <h3 class="pj-title">{{ p.title }}</h3>
+              <p class="pj-desc">{{ p.description }}</p>
+              <div class="pj-footer">
+                <button class="pj-btn" (click)="openProject(p.id, $event); $event.stopPropagation()">VIEW DETAILS &rarr;</button>
+              </div>
             </div>
           </div>
         </div>
       </section>
-    
-      <br>
 
       <!-- ══ CONTACTS ══ -->
       <section id="contacts" class="contacts-sec">

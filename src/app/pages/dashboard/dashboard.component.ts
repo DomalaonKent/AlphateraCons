@@ -28,12 +28,12 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   private homeMap: any = null;
 
   teamIndex = 0;
-allTeam = [
-  { name: 'Cielito Zamar Lachica', role: 'President, Authorized Managing Officer (AMO)', photo: 'assets/images/pres1.jpg' },
-];
-get visibleTeam() {
-  return this.allTeam;
-}
+  allTeam = [
+    { name: 'Cielito Zamar Lachica', role: 'President, Authorized Managing Officer (AMO)', photo: 'assets/images/pres1.jpg' },
+  ];
+  get visibleTeam() {
+    return this.allTeam;
+  }
 
   services = [
     {
@@ -69,10 +69,31 @@ get visibleTeam() {
   ];
 
   projects = [
-  { id: 1, name: 'Evacuation Project', type: 'Evacuation Center', image: 'assets/images/srmain.jpg' },
-   { id: 2, name: 'Road Concreting Project', type: 'Road Concreting', image: 'assets/images/RC1.jpg' },
-  { id: 3, name: 'Solar Lights Project', type: 'Solar Street Lights', image: 'assets/images/SL1.jpg' },
-];
+    {
+      id: 1,
+      title: 'Evacuation Project',
+      category: 'Infrastructure',
+      image: 'assets/images/srmain.jpg',
+      imagePosition: 'center',
+      description: 'An evacuation center constructed by Alphatera Construction Supply, handled from start to finish by our team.'
+    },
+    {
+      id: 2,
+      title: 'Road Concreting Project',
+      category: 'Infrastructure',
+      image: 'assets/images/RC1.jpg',
+      imagePosition: 'center',
+      description: 'A concrete road constructed by Alphatera Construction Supply, handled from start to finish by our team.'
+    },
+    {
+      id: 3,
+      title: 'Solar Lights Project',
+      category: 'Infrastructure',
+      image: 'assets/images/SL1.jpg',
+      imagePosition: 'center 20%',
+      description: 'A solar street light project handled by Alphatera Construction Supply, from the pole foundations to the supply of the light poles.'
+    },
+  ];
 
   stats: DashboardStats = { totalOrders: 0, pendingOrders: 0, completedOrders: 0 };
 
@@ -84,20 +105,20 @@ get visibleTeam() {
                      || this.router.url.includes('/dashboard/contacts');
 
     this.router.events.pipe(
-    filter(e => e instanceof NavigationEnd)
-  ).subscribe((e: any) => {
-    this.isChildRoute = e.url.includes('/dashboard/about')
-                    || e.url.includes('/dashboard/services')
-                    || e.url.includes('/dashboard/projects')
-                    || e.url.includes('/dashboard/our-team')
-                    || e.url.includes('/dashboard/contacts');
-    if (!this.isChildRoute) {
-      setTimeout(() => {
-        this.setupScrollSpy();
-        this.initMap();
-      }, 1000);
-    }
-  });
+      filter(e => e instanceof NavigationEnd)
+    ).subscribe((e: any) => {
+      this.isChildRoute = e.url.includes('/dashboard/about')
+                      || e.url.includes('/dashboard/services')
+                      || e.url.includes('/dashboard/projects')
+                      || e.url.includes('/dashboard/our-team')
+                      || e.url.includes('/dashboard/contacts');
+      if (!this.isChildRoute) {
+        setTimeout(() => {
+          this.setupScrollSpy();
+          this.initMap();
+        }, 1000);
+      }
+    });
 
     this.stats = this.dashboardService.getStats();
     this.checkMobile();
@@ -112,77 +133,77 @@ get visibleTeam() {
   }
 
   ngAfterViewInit(): void {
-  if (!this.isChildRoute) {
-    Promise.resolve().then(() => {
-      setTimeout(() => this.initMap(), 500);
-    });
-  }
-}
-
- private initMap(): void {
-  if (this.homeMap) {
-    this.homeMap.remove();
-    this.homeMap = null;
+    if (!this.isChildRoute) {
+      Promise.resolve().then(() => {
+        setTimeout(() => this.initMap(), 500);
+      });
+    }
   }
 
-  const el = document.getElementById('home-map');
-  if (!el) return;
+  private initMap(): void {
+    if (this.homeMap) {
+      this.homeMap.remove();
+      this.homeMap = null;
+    }
 
-  if (!document.getElementById('leaflet-css')) {
-    const link = document.createElement('link');
-    link.id = 'leaflet-css';
-    link.rel = 'stylesheet';
-    link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-    document.head.appendChild(link);
+    const el = document.getElementById('home-map');
+    if (!el) return;
+
+    if (!document.getElementById('leaflet-css')) {
+      const link = document.createElement('link');
+      link.id = 'leaflet-css';
+      link.rel = 'stylesheet';
+      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      document.head.appendChild(link);
+    }
+
+    const initWithL = (L: any) => {
+      if (this.homeMap) return;
+
+      const icon = L.divIcon({
+        className: '',
+        html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 36" width="32" height="48">
+                 <path fill="#C0420A" stroke="#fff" stroke-width="1.2"
+                   d="M12 0C5.373 0 0 5.373 0 12c0 9 12 24 12 24S24 21 24 12C24 5.373 18.627 0 12 0z"/>
+                 <circle fill="#fff" cx="12" cy="12" r="4.5"/>
+               </svg>`,
+        iconSize: [32, 48],
+        iconAnchor: [16, 48],
+        popupAnchor: [0, -50]
+      });
+
+      this.homeMap = L.map('home-map', { zoomControl: true, scrollWheelZoom: false })
+        .setView([LAT, LNG], ZOOM);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 19
+      }).addTo(this.homeMap);
+
+      L.marker([LAT, LNG], { icon })
+        .addTo(this.homeMap)
+        .bindPopup(
+          `<strong>Alphatera Construction Supply</strong><br>
+           Anonas St., Gate 2, SPPVS<br>
+           Bibincahan, Sorsogon City<br>
+           Sorsogon 4700, Philippines`,
+          { maxWidth: 220 }
+        )
+        .openPopup();
+
+      setTimeout(() => this.homeMap?.invalidateSize(), 300);
+    };
+
+    if ((window as any).L) {
+      initWithL((window as any).L);
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.onload = () => initWithL((window as any).L);
+    document.body.appendChild(script);
   }
-
-  const initWithL = (L: any) => {
-    if (this.homeMap) return;
-
-    const icon = L.divIcon({
-      className: '',
-      html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 36" width="32" height="48">
-               <path fill="#C0420A" stroke="#fff" stroke-width="1.2"
-                 d="M12 0C5.373 0 0 5.373 0 12c0 9 12 24 12 24S24 21 24 12C24 5.373 18.627 0 12 0z"/>
-               <circle fill="#fff" cx="12" cy="12" r="4.5"/>
-             </svg>`,
-      iconSize: [32, 48],
-      iconAnchor: [16, 48],
-      popupAnchor: [0, -50]
-    });
-
-    this.homeMap = L.map('home-map', { zoomControl: true, scrollWheelZoom: false })
-      .setView([LAT, LNG], ZOOM);
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors',
-      maxZoom: 19
-    }).addTo(this.homeMap);
-
-    L.marker([LAT, LNG], { icon })
-      .addTo(this.homeMap)
-      .bindPopup(
-        `<strong>Alphatera Construction Supply</strong><br>
-         Anonas St., Gate 2, SPPVS<br>
-         Bibincahan, Sorsogon City<br>
-         Sorsogon 4700, Philippines`,
-        { maxWidth: 220 }
-      )
-      .openPopup();
-
-    setTimeout(() => this.homeMap?.invalidateSize(), 300);
-  };
-
-  if ((window as any).L) {
-    initWithL((window as any).L);
-    return;
-  }
-
-  const script = document.createElement('script');
-  script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-  script.onload = () => initWithL((window as any).L);
-  document.body.appendChild(script);
-}
 
   @HostListener('window:resize')
   checkMobile(): void { this.isMobile = window.innerWidth <= 768; }
@@ -222,8 +243,8 @@ get visibleTeam() {
     if (this.teamIndex > 0) this.teamIndex -= 1;
   }
 
-  goToHome(): void     { this.router.navigate(['/dashboard']); }
-  goToAbout(): void    { this.router.navigate(['/dashboard/about']); }
+  goToHome(): void      { this.router.navigate(['/dashboard']); }
+  goToAbout(): void     { this.router.navigate(['/dashboard/about']); }
   goToServices(): void  { this.router.navigate(['/dashboard/services']); }
   goToProjects(): void  { this.router.navigate(['/dashboard/projects']); }
   openProject(id: number, event?: Event): void {

@@ -1,7 +1,20 @@
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, HostListener, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { AboutService } from './about.service';
+
+interface License {
+  issuer: string;
+  subtitle: string;
+  idValue: string;
+  title: string;
+  validText: string;
+  logo: string;
+  logoFailed: boolean;
+  file: string;
+  preview: SafeResourceUrl;
+}
 
 @Component({
   selector: 'app-about',
@@ -10,13 +23,11 @@ import { AboutService } from './about.service';
   templateUrl: './about.component.html',
   styleUrls: ['./about.component.scss']
 })
-export class AboutComponent implements OnInit, OnDestroy {
+export class AboutComponent {
 
   private aboutService = inject(AboutService);
   private router = inject(Router);
-
-  activeSlide = 0;
-  private autoSlideInterval: any;
+  private sanitizer = inject(DomSanitizer);
 
   whyItems = [
     {
@@ -51,64 +62,74 @@ export class AboutComponent implements OnInit, OnDestroy {
     }
   ];
 
-  capabilities = [
+  // PDFs: public/assets/documents/   |   Logos: public/assets/logos/
+  private rawLicenses = [
     {
-      title: 'MATERIALS SUPPLY',
-      description: 'We supply a comprehensive range of construction materials including structural steel, concrete products, lumber, rebar, pipes, fittings, and all essential building supplies to keep your project running without delays.',
-      image: 'assets/images/Matsupply.jpg',
-      iconImage: 'assets/images/Matsupply.jpg'
+      issuer: 'PCAB',
+      subtitle: 'License No.',
+      idValue: '60402',
+      title: 'Regular Contractor’s License · General Engineering (Category D)',
+      validText: 'Valid: Aug 26, 2025 – Aug 26, 2026', // TODO: update once renewed
+      logo: 'assets/logos/pcab.png',
+      file: 'assets/documents/03 PCAB LICENSE_ALPHATERA CONSTRUCTION SUPPLY_8-26-25.pdf'
     },
     {
-      title: 'EQUIPMENT RENTAL',
-      description: 'Access a wide fleet of construction and industrial equipment for rent — from heavy machinery, cranes, and excavators to power tools, scaffolding, and pumping systems. Flexible rental terms suited to your project timeline.',
-      image: 'assets/images/equipmentrent.avif',
-      iconImage: 'assets/images/equipmentrent.avif'
+      issuer: 'PhilGEPS',
+      subtitle: 'Platinum Membership',
+      idValue: '',
+      title: 'PhilGEPS Platinum Membership Certificate',
+      validText: 'Registered Aug 28, 2025 · Valid until Feb 12, 2027',
+      logo: 'assets/logos/philgeps.png',
+      file: 'assets/documents/04 PHILGEPS PLATINUM.pdf'
     },
     {
-      title: 'DELIVERY SERVICES',
-      description: 'Reliable, on-time delivery of materials and equipment directly to your project site. Our logistics team ensures safe handling, proper documentation, and efficient routing — so your operations never stop due to supply delays.',
-      image: 'assets/images/deliveryserv.jpg',
-      iconImage: 'assets/images/deliveryserv.jpg'
+      issuer: 'BIR',
+      subtitle: 'Tax Clearance Certificate',
+      idValue: '',
+      title: 'Tax Clearance Certificate',
+      validText: 'Valid: Jan 16, 2026 – Jan 16, 2027',
+      logo: 'assets/logos/bir.png',
+      file: 'assets/documents/08 TAX CLEARANCE.pdf'
     },
     {
-      title: 'PROJECT SUPPORT',
-      description: 'We provide end-to-end project support from planning to completion — coordinating materials, logistics, and technical resources to ensure your project stays on schedule and within budget.',
-      image: 'assets/images/projectsupp.webp',
-      iconImage: 'assets/images/projectsupp.webp'
+      issuer: 'PRC',
+      subtitle: 'Registration No.',
+      idValue: '0007362',
+      title: 'Registered Electrical Engineer · Engr. Cielito Z. Lachica',
+      validText: 'Valid until Apr 6, 2029',
+      logo: 'assets/logos/prc.png',
+      file: 'assets/documents/02 CIELITO LACHICA_PRC LICENSE.pdf'
     },
     {
-      title: 'ENGINEERING & SITE CONSULTATION',
-      description: 'Our experienced engineers and consultants provide expert on-site assessment, technical guidance, and tailored recommendations to help you build smarter, safer, and more efficiently.',
-      image: 'assets/images/sitecons.jpg',
-      iconImage: 'assets/images/sitecons.jpg'
+      issuer: 'PICE',
+      subtitle: 'AMO Orientation Webinar',
+      idValue: '',
+      title: 'AMO Orientation Webinar · Certificate of Attendance',
+      validText: 'July 24–25, 2025',
+      logo: 'assets/logos/pice.png',
+      file: 'assets/documents/06 AMO REGISTRATION CERTIFICATE_DTI.pdf'
     }
   ];
 
-  stats = [
-    { value: '500+',  label: 'Projects Completed', icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8540A" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>` },
-    { value: '1000+', label: 'Happy Clients',       icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8540A" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>` },
-    { value: '5000+', label: 'Products Available',  icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8540A" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>` },
-    { value: '10+',   label: 'Years Experience',    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8540A" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>` },
-    { value: '24/7',  label: 'Customer Support',    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8540A" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.61 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>` }
-  ];
+  licenses: License[] = this.rawLicenses.map(l => {
+    const url = encodeURI(l.file); // handles spaces in filenames
+    return {
+      ...l,
+      logoFailed: false,
+      file: url,
+      preview: this.sanitizer.bypassSecurityTrustResourceUrl(
+        url + '#toolbar=0&navpanes=0&view=FitH'
+      )
+    };
+  });
 
-  ngOnInit() { this.startAutoSlide(); }
-  ngOnDestroy() { this.stopAutoSlide(); }
+  selected: License | null = null;
 
-  startAutoSlide() { this.autoSlideInterval = setInterval(() => this.nextSlide(), 5000); }
-  stopAutoSlide() { if (this.autoSlideInterval) clearInterval(this.autoSlideInterval); }
+  openCert(i: number) { this.selected = this.licenses[i]; }
+  closeCert() { this.selected = null; }
 
-  nextSlide() {
-    this.activeSlide = this.activeSlide < this.capabilities.length - 1 ? this.activeSlide + 1 : 0;
-  }
-  prevSlide() {
-    this.activeSlide = this.activeSlide > 0 ? this.activeSlide - 1 : this.capabilities.length - 1;
-  }
-  goToSlide(index: number) {
-    this.activeSlide = index;
-    this.stopAutoSlide();
-    this.startAutoSlide();
-  }
+  @HostListener('document:keydown.escape')
+  onEsc() { this.closeCert(); }
 
   goTo(path: string) { this.router.navigate([path]); }
 }
