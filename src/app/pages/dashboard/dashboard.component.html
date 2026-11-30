@@ -183,49 +183,66 @@
         </div>
       </section>
 
-           <!-- ══ SERVICES ══ -->
+            <!-- ══ SERVICES ══ -->
+      <ng-template #svcIcon let-i="i">
+        <ng-container [ngSwitch]="i">
+          <svg *ngSwitchCase="0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <svg *ngSwitchCase="1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <svg *ngSwitchCase="2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <svg *ngSwitchCase="3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+          <svg *ngSwitchCase="4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+        </ng-container>
+      </ng-template>
+
       <section id="services" class="services-sec">
-        <div class="svc-head">
-          <p class="sec-tag light">OUR SERVICES</p>
-          <h2 class="sec-title light">WHAT WE OFFER</h2>
-          <p class="svc-lead">Everything your project needs, from materials and equipment to delivery and technical support.</p>
-        </div>
+        <div class="sv-wrap">
 
-        <div class="svc-grid">
-          <div class="svc-card" *ngFor="let s of services; let i = index"
-               (click)="goToServices()" role="link" tabindex="0" (keydown.enter)="goToServices()">
+          <div class="sv-head">
+            <p class="sec-tag light">OUR SERVICES</p>
+            <h2 class="sec-title light">WHAT WE OFFER</h2>
+            <p class="sv-lead">Everything your project needs, from materials and equipment to delivery and technical support.</p>
+          </div>
 
-            <div class="svc-icon" [ngSwitch]="i">
-              <!-- Material Supply -->
-              <svg *ngSwitchCase="0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
-              </svg>
-              <!-- Equipment Rental -->
-              <svg *ngSwitchCase="1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-              </svg>
-              <!-- Delivery Services -->
-              <svg *ngSwitchCase="2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
-              </svg>
-              <!-- Project Support -->
-              <svg *ngSwitchCase="3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/>
-              </svg>
-              <!-- Site Consultation -->
-              <svg *ngSwitchCase="4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>
-              </svg>
-              <!-- fallback kung dumami ang services -->
-              <svg *ngSwitchDefault viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/><polyline points="9 12 11 14 15 10"/>
-              </svg>
+                    <!-- DESKTOP: interactive scene -->
+          <div class="sv-stage">
+            <img class="sv-img" src="assets/images/services.jpg" alt="" aria-hidden="true" />
+
+            <div class="sv-spot" *ngFor="let s of svcSpots; let i = index"
+                 [class.open]="active === i"
+                 [style.left.%]="s.left"
+                 [style.top.%]="s.cardTop"
+                 [style.height.%]="s.top - s.cardTop">
+
+              <button class="sv-marker" type="button" (click)="toggleSpot(i)" [attr.aria-label]="s.name">{{ s.n }}</button>
+              <span class="sv-line"></span>
+
+              <div class="sv-card" (click)="goToServices()" role="link">
+                <div class="sv-card-top">
+                  <span class="sv-card-ic"><ng-container *ngTemplateOutlet="svcIcon; context: { i: i }"></ng-container></span>
+                  <span class="sv-card-no">{{ s.n }}</span>
+                </div>
+                <h3>{{ s.name }}</h3>
+                <p>{{ s.desc }}</p>
+                <span class="sv-card-more">LEARN MORE &rarr;</span>
+              </div>
             </div>
 
-            <h3 class="svc-name">{{ s.name }}</h3>
-            <p class="svc-desc">{{ s.desc }}</p>
-            <span class="svc-more">LEARN MORE <i>&rarr;</i></span>
+            <p class="sv-hint"><i></i> Hover a marker to see each service</p>
           </div>
+
+          <!-- MOBILE / TABLET: simple cards -->
+          <div class="sv-mobile">
+            <div class="sv-mcard" *ngFor="let s of svcSpots; let i = index" (click)="goToServices()">
+              <div class="sv-card-top">
+                <span class="sv-card-ic"><ng-container *ngTemplateOutlet="svcIcon; context: { i: i }"></ng-container></span>
+                <span class="sv-card-no">{{ s.n }}</span>
+              </div>
+              <h3>{{ s.name }}</h3>
+              <p>{{ s.desc }}</p>
+              <span class="sv-card-more">LEARN MORE &rarr;</span>
+            </div>
+          </div>
+
         </div>
       </section>
 
@@ -300,44 +317,58 @@
         </div>
       </section>
 
-      <!-- ══ FOOTER ══ -->
+           <!-- ══ FOOTER ══ -->
       <footer class="site-footer">
-        <div class="footer-brand-col">
+                <div class="footer-brand-col">
           <div class="footer-logo-wrap">
-            <img src="assets/images/logo.png" alt="Alphatera" class="f-logo"/>
+            <img src="assets/images/logo.png" alt="Alphatera Construction Supply" class="f-logo-big"/>
             <div>
               <span class="f-brand-name">ALPHATERA</span>
               <span class="f-brand-sub">CONSTRUCTION SUPPLY</span>
             </div>
           </div>
           <p class="f-tagline">Trusted construction supply partner<br>for quality materials and reliable service.</p>
+          <div class="f-badges">
+            <span class="f-badge">PCAB &middot; License No. 60402</span>
+            <span class="f-badge">PhilGEPS &middot; Platinum Member</span>
+          </div>
         </div>
+
         <div class="footer-col">
           <h4 class="f-col-title">QUICK LINKS</h4>
           <ul class="f-links">
-            <li *ngFor="let l of ['Home','About','Services','Projects','Our Team','Contacts']">
-              <a href="#">{{ l }}</a>
+            <li><a (click)="goToHome()">Home</a></li>
+            <li><a (click)="goToAbout()">About</a></li>
+            <li><a (click)="goToServices()">Services</a></li>
+            <li><a (click)="goToProjects()">Projects</a></li>
+            <li><a (click)="goToContacts()">Contacts</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="f-col-title">CONTACT US</h4>
+          <ul class="f-contact">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Anonas St., Gate 2, SPPVS, Bibincahan,<br>Sorsogon City, Sorsogon 4700</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>+63 912 345 6789</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span>info&#64;alphateracs.com</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Mon - Sat: 8:00 AM - 5:00 PM</span>
             </li>
           </ul>
         </div>
-        <div class="footer-col">
-          <h4 class="f-col-title">OUR SERVICES</h4>
-          <ul class="f-links">
-            <li *ngFor="let s of services"><a href="#">{{ s.name }}</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4 class="f-col-title">FOLLOW US</h4>
-          <div class="f-socials">
-            <a href="#" class="f-soc">f</a>
-            <a href="#" class="f-soc">in</a>
-            <a href="#" class="f-soc">ig</a>
-          </div>
-          <h4 class="f-col-title mt16">NEWSLETTER</h4>
-          <div class="nl-row">
-            <input type="email" placeholder="Enter your email" class="nl-inp"/>
-            <button class="nl-btn">&rarr;</button>
-          </div>
+
+                <div class="footer-bottom">
+          <span>&copy; {{ year }} Alphatera Construction Supply. All rights reserved.</span>
         </div>
       </footer>
 

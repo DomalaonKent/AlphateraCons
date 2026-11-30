@@ -24,6 +24,7 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   isMobile = false;
   activeSection = 'home';
   isChildRoute = false;
+  year = new Date().getFullYear();
 
   private homeMap: any = null;
 
@@ -67,6 +68,30 @@ export class DashboardComponent implements OnInit, AfterViewInit {
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
     },
   ];
+
+  // ─── Services scene (services.jpg, 1692 x 930) ───
+  active = -1;
+  toggleSpot(i: number): void { this.active = this.active === i ? -1 : i; }
+
+  // x, y = pixel position ng marker sa image; cardTop = taas ng card sa %
+    private spotGeo = [
+    { x: 330,  y: 640, cardTop: 6 },   // 01 Material Supply
+    { x: 610,  y: 500, cardTop: 4 },   // 02 Equipment Rental
+    { x: 990,  y: 660, cardTop: 6 },   // 03 Delivery Services
+    { x: 1215, y: 515, cardTop: 3 },   // 04 Project Support
+    { x: 1495, y: 330, cardTop: 3 },   // 05 Site Consultation
+  ];
+
+  svcSpots = this.services.slice(0, 5).map((s, i) => {
+    const g = this.spotGeo[i];
+    return {
+      ...s,
+      n: '0' + (i + 1),
+      left: (g.x / 1692) * 100,
+      top: (g.y / 930) * 100,
+      cardTop: g.cardTop
+    };
+  });
 
   projects = [
     {

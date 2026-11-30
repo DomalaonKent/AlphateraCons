@@ -19,6 +19,7 @@ export class ServicesComponent implements OnInit {
   stats: StatItem[] = [];
   industries: IndustryItem[] = [];
   serviceColumns = new Map<string, string[][]>();
+  year = new Date().getFullYear();
 
   ngOnInit(): void {
     this.commitments  = this.servicesService.getCommitments();

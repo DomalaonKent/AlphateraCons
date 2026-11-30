@@ -28,6 +28,7 @@ export class ProjectsComponent implements OnInit {
 
   activeFilter: FilterCategory = 'All';
   activeTestimonial = 0;
+  year = new Date().getFullYear();
 
   ngOnInit(): void {
     this.allProjects      = this.projectsService.getProjects();

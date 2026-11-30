@@ -26,6 +26,7 @@ export class ContactsComponent implements OnInit, AfterViewInit, OnDestroy {
   socialLinks: SocialLink[] = [];
 
   activeFaq: number | null = null;
+  year = new Date().getFullYear();
 
   // Form fields
   form = {

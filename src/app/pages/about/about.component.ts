@@ -123,6 +123,7 @@ export class AboutComponent {
     };
   });
 
+  year = new Date().getFullYear();
   selected: License | null = null;
 
   openCert(i: number) { this.selected = this.licenses[i]; }
