@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, inject, HostListener } from '@angular/core';
+import { Component, OnInit, AfterViewInit, inject, HostListener, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
@@ -69,17 +69,17 @@ export class DashboardComponent implements OnInit, AfterViewInit {
     },
   ];
 
-  // ─── Services scene (services.jpg, 1692 x 930) ───
+ 
   active = -1;
   toggleSpot(i: number): void { this.active = this.active === i ? -1 : i; }
 
-  // x, y = pixel position ng marker sa image; cardTop = taas ng card sa %
+  
     private spotGeo = [
-    { x: 330,  y: 640, cardTop: 6 },   // 01 Material Supply
-    { x: 610,  y: 500, cardTop: 4 },   // 02 Equipment Rental
-    { x: 990,  y: 660, cardTop: 6 },   // 03 Delivery Services
-    { x: 1215, y: 515, cardTop: 3 },   // 04 Project Support
-    { x: 1495, y: 330, cardTop: 3 },   // 05 Site Consultation
+    { x: 330,  y: 640, cardTop: 6 },   
+    { x: 610,  y: 500, cardTop: 4 },   
+    { x: 990,  y: 660, cardTop: 6 },   
+    { x: 1215, y: 515, cardTop: 3 },   
+    { x: 1495, y: 330, cardTop: 3 },   
   ];
 
   svcSpots = this.services.slice(0, 5).map((s, i) => {
@@ -130,20 +130,23 @@ export class DashboardComponent implements OnInit, AfterViewInit {
                      || this.router.url.includes('/dashboard/contacts');
 
     this.router.events.pipe(
-      filter(e => e instanceof NavigationEnd)
-    ).subscribe((e: any) => {
-      this.isChildRoute = e.url.includes('/dashboard/about')
-                      || e.url.includes('/dashboard/services')
-                      || e.url.includes('/dashboard/projects')
-                      || e.url.includes('/dashboard/our-team')
-                      || e.url.includes('/dashboard/contacts');
-      if (!this.isChildRoute) {
-        setTimeout(() => {
-          this.setupScrollSpy();
-          this.initMap();
-        }, 1000);
-      }
-    });
+  filter(e => e instanceof NavigationEnd)
+).subscribe((e: any) => {
+  this.isChildRoute = e.url.includes('/dashboard/about')
+                  || e.url.includes('/dashboard/services')
+                  || e.url.includes('/dashboard/projects')
+                  || e.url.includes('/dashboard/our-team')
+                  || e.url.includes('/dashboard/contacts');
+
+  setTimeout(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior }), 0);
+
+  if (!this.isChildRoute) {
+    setTimeout(() => {
+      this.setupScrollSpy();
+      this.initMap();
+    }, 1000);
+  }
+});
 
     this.stats = this.dashboardService.getStats();
     this.checkMobile();
@@ -268,14 +271,25 @@ export class DashboardComponent implements OnInit, AfterViewInit {
     if (this.teamIndex > 0) this.teamIndex -= 1;
   }
 
-  goToHome(): void      { this.router.navigate(['/dashboard']); }
-  goToAbout(): void     { this.router.navigate(['/dashboard/about']); }
-  goToServices(): void  { this.router.navigate(['/dashboard/services']); }
-  goToProjects(): void  { this.router.navigate(['/dashboard/projects']); }
+    private navigateTop(commands: any[]): void {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    this.router.navigate(commands).then(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+      requestAnimationFrame(() =>
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+      );
+    });
+    if (this.isMobile) this.sidebarVisible = false;
+  }
+
+  goToHome(): void      { this.navigateTop(['/dashboard']); }
+  goToAbout(): void     { this.navigateTop(['/dashboard/about']); }
+  goToServices(): void  { this.navigateTop(['/dashboard/services']); }
+  goToProjects(): void  { this.navigateTop(['/dashboard/projects']); }
   openProject(id: number, event?: Event): void {
     event?.preventDefault();
-    this.router.navigate(['/dashboard/projects', id]);
+    this.navigateTop(['/dashboard/projects', id]);
   }
-  goToOurTeam(): void   { this.router.navigate(['/dashboard/our-team']); }
-  goToContacts(): void  { this.router.navigate(['/dashboard/contacts']); }
+  goToOurTeam(): void   { this.navigateTop(['/dashboard/our-team']); }
+  goToContacts(): void  { this.navigateTop(['/dashboard/contacts']); }
 }

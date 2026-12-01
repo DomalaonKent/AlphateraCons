@@ -2,7 +2,7 @@
 
 :host {
   display: block;
-  height: 100dvh;
+  min-height: 100dvh;
 }
 
 .sidebar-logo {

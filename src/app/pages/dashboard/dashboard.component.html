@@ -71,6 +71,8 @@
     </header>
 
     <ng-container *ngIf="!isChildRoute">
+
+      <!-- ══ HERO ══ -->
       <section id="home" class="hero">
         <div class="hero-overlay"></div>
         <div class="hero-inner">
@@ -84,12 +86,12 @@
         </div>
       </section>
 
-            <!-- LICENSE BAND -->
+      <!-- ══ LICENSE BAND ══ -->
       <section class="lic-band">
         <div class="lic-wave lic-wave-top" aria-hidden="true">
-          <svg viewBox="0 0 1440 36" preserveAspectRatio="none">
-            <path d="M0 36V18C240 6 480 2 720 12C960 22 1200 22 1440 8V36Z" fill="#fff"/>
-            <path d="M0 18C240 6 480 2 720 12C960 22 1200 22 1440 8" fill="none" stroke="#E05520" stroke-width="4" vector-effect="non-scaling-stroke"/>
+          <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+            <path d="M0 52C200 4 420 4 640 44C860 84 1060 84 1240 40C1320 20 1390 14 1440 18V90H0Z" fill="#fff"/>
+            <path d="M0 52C200 4 420 4 640 44C860 84 1060 84 1240 40C1320 20 1390 14 1440 18" fill="none" stroke="#E05520" stroke-width="4" vector-effect="non-scaling-stroke"/>
           </svg>
         </div>
 
@@ -126,15 +128,16 @@
           </div>
 
           <div class="lic-wave lic-wave-bottom" aria-hidden="true">
-            <svg viewBox="0 0 1440 30" preserveAspectRatio="none">
-              <path d="M0 30V16C240 26 480 30 720 22C960 14 1200 6 1440 16V30Z" fill="#111d33"/>
-              <path d="M0 16C240 26 480 30 720 22C960 14 1200 6 1440 16" fill="none" stroke="#E05520" stroke-width="3" vector-effect="non-scaling-stroke"/>
+            <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+              <path d="M0 0H1440V46C1180 4 940 8 700 42C460 76 240 74 0 34Z" fill="#fff"/>
+              <path d="M0 34C240 74 460 76 700 42C940 8 1180 4 1440 46" fill="none" stroke="#E05520" stroke-width="3" vector-effect="non-scaling-stroke"/>
             </svg>
           </div>
         </div>
       </section>
 
-            <section id="about" class="about-sec">
+      <!-- ══ ABOUT ══ -->
+      <section id="about" class="about-sec">
         <span class="ab-stripe ab-stripe-1" aria-hidden="true"></span>
         <span class="ab-stripe ab-stripe-2" aria-hidden="true"></span>
 
@@ -167,9 +170,9 @@
             </div>
             <div class="ab-pillar">
               <div class="ab-pillar-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
               </div>
-              <span>Affordable Pricing</span>
+              <span>Professional Excellence</span>
             </div>
             <div class="ab-pillar">
               <div class="ab-pillar-icon">
@@ -179,11 +182,11 @@
             </div>
           </div>
 
-          <button class="btn-primary ab-btn" (click)="goToContacts()">LEARN MORE &rarr;</button>
+          <button class="btn-primary ab-btn" (click)="goToAbout()">LEARN MORE &rarr;</button>
         </div>
       </section>
 
-            <!-- ══ SERVICES ══ -->
+      <!-- ══ SERVICES ══ -->
       <ng-template #svcIcon let-i="i">
         <ng-container [ngSwitch]="i">
           <svg *ngSwitchCase="0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
@@ -203,7 +206,7 @@
             <p class="sv-lead">Everything your project needs, from materials and equipment to delivery and technical support.</p>
           </div>
 
-                    <!-- DESKTOP: interactive scene -->
+          <!-- DESKTOP: interactive scene -->
           <div class="sv-stage">
             <img class="sv-img" src="assets/images/services.jpg" alt="" aria-hidden="true" />
 
@@ -218,8 +221,6 @@
 
               <div class="sv-card" (click)="goToServices()" role="link">
                 <div class="sv-card-top">
-                  <span class="sv-card-ic"><ng-container *ngTemplateOutlet="svcIcon; context: { i: i }"></ng-container></span>
-                  <span class="sv-card-no">{{ s.n }}</span>
                 </div>
                 <h3>{{ s.name }}</h3>
                 <p>{{ s.desc }}</p>
@@ -234,8 +235,6 @@
           <div class="sv-mobile">
             <div class="sv-mcard" *ngFor="let s of svcSpots; let i = index" (click)="goToServices()">
               <div class="sv-card-top">
-                <span class="sv-card-ic"><ng-container *ngTemplateOutlet="svcIcon; context: { i: i }"></ng-container></span>
-                <span class="sv-card-no">{{ s.n }}</span>
               </div>
               <h3>{{ s.name }}</h3>
               <p>{{ s.desc }}</p>
@@ -246,7 +245,7 @@
         </div>
       </section>
 
-            <!-- ══ PROJECTS ══ -->
+      <!-- ══ PROJECTS ══ -->
       <section id="projects" class="projects-sec">
         <div class="pj-header">
           <div class="pj-title-block">
@@ -305,11 +304,22 @@
         <div class="contacts-right">
           <div class="cf-form">
             <div class="cf-row2">
-              <input class="cf-inp" type="text" placeholder="Your Name"/>
-              <input class="cf-inp" type="email" placeholder="Your Email"/>
+              <input class="cf-inp" type="text" placeholder="Name"/>
+              <input class="cf-inp" type="email" placeholder="Email"/>
             </div>
             <input class="cf-inp" type="text" placeholder="Subject"/>
-            <textarea class="cf-ta" rows="4" placeholder="Your Message"></textarea>
+            <select class="cf-inp" name="category" required>
+              <option value="" disabled selected>Select a category</option>
+              <option>Infrastructure (PHW)</option>
+              <option>Commercial Building</option>
+              <option>Industrial Construction</option>
+              <option>Residential Development</option>
+              <option>Material Supply Only</option>
+              <option>Equipment Rental</option>
+              <option>Delivery Services</option>
+              <option>Other</option>
+            </select>
+            <textarea class="cf-ta" rows="4" placeholder="Message"></textarea>
             <button class="btn-primary fw">SEND MESSAGE &rarr;</button>
           </div>
           <!-- ══ LEAFLET MAP ══ -->
@@ -317,9 +327,9 @@
         </div>
       </section>
 
-           <!-- ══ FOOTER ══ -->
+      <!-- ══ FOOTER ══ -->
       <footer class="site-footer">
-                <div class="footer-brand-col">
+        <div class="footer-brand-col">
           <div class="footer-logo-wrap">
             <img src="assets/images/logo.png" alt="Alphatera Construction Supply" class="f-logo-big"/>
             <div>
@@ -329,8 +339,8 @@
           </div>
           <p class="f-tagline">Trusted construction supply partner<br>for quality materials and reliable service.</p>
           <div class="f-badges">
-            <span class="f-badge">PCAB &middot; License No. 60402</span>
-            <span class="f-badge">PhilGEPS &middot; Platinum Member</span>
+            <img class="f-cert-logo" src="assets/logos/pcab.png" alt="PCAB License No. 60402" title="PCAB · License No. 60402" />
+            <img class="f-cert-logo round" src="assets/logos/philgeps.png" alt="PhilGEPS Platinum Member" title="PhilGEPS · Platinum Member" />
           </div>
         </div>
 
@@ -354,7 +364,7 @@
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span>+63 912 345 6789</span>
+              <span>+63 (961) 616-7332</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -367,7 +377,7 @@
           </ul>
         </div>
 
-                <div class="footer-bottom">
+        <div class="footer-bottom">
           <span>&copy; {{ year }} Alphatera Construction Supply. All rights reserved.</span>
         </div>
       </footer>

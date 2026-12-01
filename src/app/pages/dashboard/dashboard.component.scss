@@ -249,20 +249,30 @@ $sky:     #4db4ff;
 
 // ─── LICENSE BAND ─────────────────────────────────
 .lic-band {
+  --wave-h: 48px;
   position: relative;
   z-index: 3;
-  margin-top: -36px;
+  margin-top: calc(var(--wave-h) * -1);
+}
+
+.lic-wave-bottom {
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(100% - 1px);
+  z-index: 2;
+  pointer-events: none;
+  svg { display: block; width: 100%; height: 70px; }
 }
 
 .lic-wave { display: block; line-height: 0; }
-.lic-wave-top svg    { display: block; width: 100%; height: 36px; }
-.lic-wave-bottom svg { display: block; width: 100%; height: 28px; }
+.lic-wave-top svg    { display: block; width: 100%; height: var(--wave-h); }
+.lic-wave-bottom svg { display: block; width: 100%; height: 40px; }
 
 .lic-main {
+  position: relative;
   background:
-    radial-gradient(ellipse 38% 110% at 0% 100%,   rgba(150,166,190,0.45), transparent 70%),
-    radial-gradient(ellipse 38% 110% at 100% 100%, rgba(150,166,190,0.45), transparent 70%),
-    linear-gradient(160deg, transparent 70%, rgba(168,186,214,0.30) 100%),
+    radial-gradient(ellipse 36% 60% at 0% 50%,   rgba(150,166,190,0.45), transparent 70%),
+    radial-gradient(ellipse 36% 60% at 100% 50%, rgba(150,166,190,0.45), transparent 70%),
     #fff;
 }
 
@@ -401,12 +411,18 @@ $sky:     #4db4ff;
 
 .ab-stripe {
   position: absolute; z-index: 0; pointer-events: none;
-  left: -80px; width: 420px;
+  left: -80px; width: 1500px;
   transform: rotate(-24deg);
   transform-origin: left center;
 }
-.ab-stripe-1 { bottom: 70px; height: 22px; background: linear-gradient(90deg, $rust-lt, $rust); }
-.ab-stripe-2 { bottom: 38px; height: 12px; background: rgba(140,165,215,0.28); }
+.ab-stripe-1 {
+  bottom: 70px; height: 22px;
+  background: linear-gradient(90deg, $rust-lt 0%, $rust 35%, rgba(192,66,10,0) 100%);
+}
+.ab-stripe-2 {
+  bottom: 38px; height: 12px;
+  background: linear-gradient(90deg, rgba(140,165,215,0.45) 0%, rgba(140,165,215,0.28) 35%, rgba(140,165,215,0) 100%);
+}
 
 .ab-photo {
   position: relative; z-index: 1;
@@ -623,12 +639,6 @@ $sky:     #4db4ff;
 }
 
 .sv-card-ic svg { width: 28px; height: 28px; stroke: #ff8a4c; }
-
-.sv-card-no {
-  font-family: 'Bebas Neue', cursive;
-  font-size: 2.6rem; line-height: 1;
-  color: rgba(120,160,215,0.45);
-}
 
 .sv-card h3, .sv-mcard h3 {
   font-family: 'Bebas Neue', cursive;
@@ -847,6 +857,75 @@ $sky:     #4db4ff;
   &:focus { border-color: $rust; background: rgba(255,255,255,0.09); }
 }
 
+select.cf-inp {
+  cursor: pointer;
+  color: #fff;
+
+  // wala pang napipili
+  &:invalid { color: rgba(255,255,255,0.3); }
+
+  option { background: $navy2; color: #fff; }
+  option[value=""] { color: rgba(255,255,255,0.3); }
+}
+
+// ── Lumang browser: custom chevron lang ──
+@supports not (appearance: base-select) {
+  select.cf-inp {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 42px;
+
+    &, &:focus {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E05520' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+    }
+  }
+}
+
+// ── Chrome 135+: fully styled na dropdown ──
+@supports (appearance: base-select) {
+  select.cf-inp,
+  select.cf-inp::picker(select) { appearance: base-select; }
+
+  select.cf-inp {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    // arrow
+    &::picker-icon {
+      color: $rust-lt;
+      transition: rotate .2s ease;
+    }
+    &:open::picker-icon { rotate: 180deg; }
+  }
+
+  // listahan
+  select.cf-inp::picker(select) {
+    background: $navy2;
+    border: 1px solid rgba(224,85,32,0.45);
+    border-radius: 8px;
+    padding: 6px;
+    margin-top: 4px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+  }
+
+  select.cf-inp option {
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-size: .86rem;
+    color: #fff;
+    transition: background .15s;
+
+    &::checkmark { display: none; }
+    &:hover, &:focus { background: rgba(224,85,32,0.22); }
+    &:checked:not([value=""]) { background: $rust; }
+    &[value=""] { color: rgba(255,255,255,0.3); }
+  }
+}
+
 .map-block {
   flex: 1; min-height: 240px; border-radius: 8px; overflow: hidden;
   background: #1a2d4a; position: relative;
@@ -902,15 +981,16 @@ $sky:     #4db4ff;
   margin-bottom: 14px;
 }
 
-.f-badges { display: flex; flex-wrap: wrap; gap: 8px; }
-.f-badge {
-  padding: 6px 12px;
-  border: 1px solid rgba(224,85,32,0.45);
-  background: rgba(192,66,10,0.12);
-  border-radius: 999px;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: .72rem; font-weight: 700; letter-spacing: .1em;
-  color: rgba(255,255,255,0.8);
+.f-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+
+.f-cert-logo {
+  display: block;
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 1px rgba(255,255,255,0.9)) drop-shadow(0 0 8px rgba(255,255,255,0.22));
+
+  &.round { width: 46px; border-radius: 50%; object-fit: cover; }
 }
 
 .f-col-title {
@@ -948,6 +1028,7 @@ $sky:     #4db4ff;
   margin-top: 4px; padding: 16px 0 20px;
   border-top: 1px solid rgba(255,255,255,0.07);
   font-size: .76rem; color: rgba(255,255,255,0.4);
+  text-align: center;
 }
 
 .f-brand-name {

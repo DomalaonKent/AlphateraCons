@@ -11,22 +11,26 @@ import { Router } from '@angular/router';
 })
 export class SrprojComponent implements OnInit, OnDestroy {
 
-  // ─── DITO LANG ANG PAGBABAGUHIN SA BAWAT PROJECT ───────────────
+ 
   title = 'Evacuation Project';
   category = 'Infrastructure';
   description =
     'The Evacuation Project is an evacuation center constructed by Alphatera Construction Supply, handled from start to finish by our team. It is built to give the community a safe and sturdy shelter during typhoons and other emergencies. Our crew took care of the construction work, from the foundation and structural columns up to the walls and finishing of the building. Quality materials were used throughout to make sure the structure is durable and built to last.';
   highlights = ['Built by Alphatera', 'Quality assured materials'];
 
-  /** Lahat ng pictures. Yung una ang unang lalabas sa malaking view. */
-  gallery: string[] = [
+    gallery: string[] = [
     'assets/images/SR1.jpg',
     'assets/images/SR2.jpg',
-    'assets/images/SR3.jpg',
-    'assets/images/SR4.jpg',
-    'assets/images/srmain.jpg'
+    'assets/images/group.jpg'
   ];
-  // ────────────────────────────────────────────────────────────────
+
+  
+  positions: string[] = [
+    'center 65%',
+    'center 65%',
+    'center 49%'
+  ];
+
 
   activeImage = 0;
 

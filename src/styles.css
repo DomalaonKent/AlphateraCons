@@ -1,3 +1,4 @@
 /* Global reset for white gaps */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { margin: 0; padding: 0; background: #0a1628; overflow-x: hidden; }
+html { margin: 0; padding: 0; background: #0a1628; overflow-x: hidden; }
+body { margin: 0; padding: 0; background: #0a1628; }

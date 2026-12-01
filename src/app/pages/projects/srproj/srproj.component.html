@@ -20,7 +20,7 @@
   <section class="gallery-sec" (mouseenter)="stopAutoPlay()" (mouseleave)="startAutoPlay()">
     <div class="gallery-main">
       <div class="slide" *ngFor="let img of gallery; let i = index" [class.active]="i === activeImage">
-        <img [src]="img" [alt]="title + ' photo ' + (i + 1)" />
+        <img [src]="img" [alt]="title + ' photo ' + (i + 1)" [style.object-position]="positions[i]" />
       </div>
       <ng-container *ngIf="gallery.length > 1">
         <button class="g-nav g-prev" (click)="prev()" aria-label="Previous photo">
@@ -39,7 +39,7 @@
         *ngFor="let item of others"
         (click)="selectImage(item.index)"
         [attr.aria-label]="'Show photo ' + (item.index + 1)">
-        <img [src]="item.src" [alt]="title + ' thumbnail ' + (item.index + 1)" />
+        <img [src]="item.src" [alt]="title + ' thumbnail ' + (item.index + 1)" [style.object-position]="positions[item.index]" />
       </button>
     </div>
   </section>
