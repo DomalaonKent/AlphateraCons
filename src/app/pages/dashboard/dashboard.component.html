@@ -302,14 +302,14 @@
           </div>
         </div>
         <div class="contacts-right">
-          <div class="cf-form">
+          <form class="cf-form" (ngSubmit)="submitContact()" #cf="ngForm" novalidate>
             <div class="cf-row2">
-              <input class="cf-inp" type="text" placeholder="Name"/>
-              <input class="cf-inp" type="email" placeholder="Email"/>
+              <input class="cf-inp" type="text" name="name" placeholder="Name" [(ngModel)]="cform.name" required maxlength="120"/>
+              <input class="cf-inp" type="email" name="email" placeholder="Email" [(ngModel)]="cform.email" required maxlength="160"/>
             </div>
-            <input class="cf-inp" type="text" placeholder="Subject"/>
-            <select class="cf-inp" name="category" required>
-              <option value="" disabled selected>Select a category</option>
+            <input class="cf-inp" type="text" name="subject" placeholder="Subject" [(ngModel)]="cform.subject" maxlength="150"/>
+            <select class="cf-inp" name="category" [(ngModel)]="cform.category" required>
+              <option value="" disabled>Select a category</option>
               <option>Infrastructure (PHW)</option>
               <option>Commercial Building</option>
               <option>Industrial Construction</option>
@@ -319,9 +319,20 @@
               <option>Delivery Services</option>
               <option>Other</option>
             </select>
-            <textarea class="cf-ta" rows="4" placeholder="Your Message"></textarea>
-            <button class="btn-primary fw">SEND MESSAGE &rarr;</button>
-          </div>
+            <textarea class="cf-ta" rows="4" name="message" placeholder="Message" [(ngModel)]="cform.message" required maxlength="5000"></textarea>
+
+            <!-- honeypot (hidden from real users) -->
+            <input type="text" name="website" [(ngModel)]="cform.website" tabindex="-1" autocomplete="off"
+                   style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true"/>
+
+            <p class="cf-msg cf-error" *ngIf="cError">{{ cError }}</p>
+            <p class="cf-msg cf-success" *ngIf="cSuccess">✓ Message sent! We'll get back to you within 24 business hours. Please check your email for confirmation.</p>
+
+            <button type="submit" class="btn-primary fw" [disabled]="cSending">
+              <span *ngIf="!cSending">SEND MESSAGE &rarr;</span>
+              <span *ngIf="cSending">SENDING...</span>
+            </button>
+          </form>
           <!-- ══ LEAFLET MAP ══ -->
           <div id="home-map" class="map-block leaflet-map" style="height:300px;min-height:300px;"></div>
         </div>

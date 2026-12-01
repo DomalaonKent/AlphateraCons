@@ -844,7 +844,26 @@ $sky:     #4db4ff;
 
 .contacts-right { display: flex; flex-direction: column; gap: 24px; }
 
-.cf-form { display: flex; flex-direction: column; gap: 12px; }
+.cf-form { display: flex; flex-direction: column; gap: 12px; position: relative; }
+
+.cf-msg {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.cf-error {
+  color: #ff8a65;
+  background: rgba(255, 90, 40, 0.1);
+  border: 1px solid rgba(255, 90, 40, 0.35);
+}
+.cf-success {
+  color: #7be3a1;
+  background: rgba(60, 200, 120, 0.1);
+  border: 1px solid rgba(60, 200, 120, 0.35);
+}
+.cf-form .btn-primary[disabled] { opacity: 0.6; cursor: not-allowed; }
 
 .cf-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 

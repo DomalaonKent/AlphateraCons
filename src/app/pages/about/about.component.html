@@ -37,15 +37,51 @@
 
   <!-- WHY CHOOSE US -->
   <section class="why-section">
-    <p class="section-label orange">WHY CHOOSE US</p>
-    <div class="why-grid">
-      <div class="why-card" *ngFor="let item of whyItems">
-        <div class="why-icon-wrapper">
-          <img class="why-icon-img" [src]="item.image" [alt]="item.title" />
+    <div class="why-wrap">
+
+      <!-- LEFT PANEL -->
+      <div class="why-left">
+        <span class="why-pill"><span>EXPERTISE IN MOTION</span></span>
+        <div class="why-left-content">
+          <h2>WHY INDUSTRY<br>CHOOSE US</h2>
+          <p>Explore the foundations of our collaborative success and precision engineering.</p>
+          <button type="button" class="why-cta" (click)="goTo('/dashboard/contacts')">REQUEST A QUOTE</button>
         </div>
-        <h4>{{ item.title }}</h4>
-        <p>{{ item.description }}</p>
       </div>
+
+      <!-- RIGHT: ACCORDION -->
+      <div class="why-list">
+        <div class="why-item"
+             *ngFor="let item of whyItems; let i = index"
+             [class.active]="activeWhy === i"
+             (click)="toggleWhy(i)"
+             (keydown.enter)="toggleWhy(i)"
+             tabindex="0"
+             role="button"
+             [attr.aria-expanded]="activeWhy === i">
+
+          <div class="why-item-head">
+            <span class="why-item-icon" [ngSwitch]="item.icon">
+              <svg *ngSwitchCase="'quality'" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>
+              <svg *ngSwitchCase="'clock'" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <svg *ngSwitchCase="'safety'" viewBox="0 0 24 24"><path d="M3 18h18v2H3z"/><path d="M5 18a7 7 0 0 1 14 0"/><path d="M12 7V4M9 11l-1-3M15 11l1-3"/></svg>
+              <svg *ngSwitchCase="'handshake'" viewBox="0 0 24 24"><path d="M2 11l4-3 4 1 3-2 4 2 5 0"/><path d="M2 11l6 7a2 2 0 0 0 3 0l2-2M22 11l-6 7a2 2 0 0 1-3 0"/></svg>
+              <svg *ngSwitchCase="'bulb'" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
+              <svg *ngSwitchCase="'support'" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="4" height="6" rx="1"/><rect x="18" y="14" width="4" height="6" rx="1"/><path d="M20 20c0 1.5-2 2-5 2"/></svg>
+            </span>
+            <h4>{{ item.title }}</h4>
+            <i class="why-chevron">›</i>
+          </div>
+
+          <div class="why-item-body">
+            <div class="why-item-inner">
+              <p>{{ item.description }}</p>
+              <img [src]="item.image" [alt]="item.title" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 

@@ -1,8 +1,14 @@
-import { Component, OnInit, AfterViewInit, inject, HostListener, signal } from '@angular/core';
+import { Component, OnInit, AfterViewInit, inject, HostListener, signal, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { DashboardService, DashboardStats } from './dashboard.service';
+
+const MAIL_ENDPOINT =
+  typeof window !== 'undefined' && window.location.hostname === 'localhost'
+    ? 'https://alphateracs.com/send-mail.php'
+    : '/send-mail.php';
 
 const LAT  = 12.9826047;
 const LNG  = 124.0064862;
@@ -11,13 +17,20 @@ const ZOOM = 17;
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterOutlet],
+  imports: [CommonModule, FormsModule, RouterOutlet],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
 })
 export class DashboardComponent implements OnInit, AfterViewInit {
   public router = inject(Router);
   private dashboardService = inject(DashboardService);
+  private cdr = inject(ChangeDetectorRef);
+
+  // Contact form
+  cform = { name: '', email: '', subject: '', category: '', message: '', website: '' };
+  cSending = false;
+  cSuccess = false;
+  cError = '';
 
   sidebarNarrow = false;
   sidebarVisible = false;
@@ -231,6 +244,55 @@ export class DashboardComponent implements OnInit, AfterViewInit {
     script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
     script.onload = () => initWithL((window as any).L);
     document.body.appendChild(script);
+  }
+
+  async submitContact(): Promise<void> {
+    if (this.cSending) return;
+    const f = this.cform;
+
+    if (!f.name.trim() || !f.email.trim() || !f.message.trim()) {
+      this.cError = 'Please fill in your name, email and message.';
+      return;
+    }
+
+    this.cSending = true;
+    this.cError = '';
+    this.cSuccess = false;
+
+    // send-mail.php has no "subject" field, so we prepend it to the message
+    const message = f.subject.trim()
+      ? `Subject: ${f.subject.trim()}\n\n${f.message.trim()}`
+      : f.message.trim();
+
+    try {
+      const res = await fetch(MAIL_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: f.name,
+          email: f.email,
+          phone: '',
+          category: f.category,
+          message,
+          agree: false,
+          website: f.website   // honeypot
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (res.ok && data.success) {
+        this.cSuccess = true;
+        this.cform = { name: '', email: '', subject: '', category: '', message: '', website: '' };
+        setTimeout(() => { this.cSuccess = false; this.cdr.detectChanges(); }, 8000);
+      } else {
+        this.cError = data.message || 'Something went wrong. Please try again.';
+      }
+    } catch {
+      this.cError = 'Could not connect. Please check your internet and try again.';
+    } finally {
+      this.cSending = false;
+      this.cdr.detectChanges();
+    }
   }
 
   @HostListener('window:resize')

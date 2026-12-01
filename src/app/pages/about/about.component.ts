@@ -33,36 +33,47 @@ export class AboutComponent {
     {
       image: 'assets/images/qualityassu.jfif',
       title: 'QUALITY ASSURED',
+      icon: 'quality',
       description: 'We deliver durable, high-quality materials and reliable engineering solutions that meet industry standards and requirements.'
     },
     {
-      image: 'assets/images/on time delivery.webp',
+      image: 'assets/images/truck1.jpg',
       title: 'ON-TIME DELIVERY',
+      icon: 'clock',
       description: 'We value your time and ensure fast, efficient, and dependable project support and material delivery.'
     },
     {
       image: 'assets/images/safetyfirst.jpg',
       title: 'SAFETY FIRST',
+      icon: 'safety',
       description: 'Safety is integrated into every stage of our operations, ensuring secure and compliant project execution.'
     },
     {
-      image: 'assets/images/trusterpartner.webp',
+      image: 'assets/images/trusted.jpg',
       title: 'TRUSTED PARTNER',
+      icon: 'handshake',
       description: 'We build strong relationships through integrity, transparency, professionalism, and consistent performance.'
     },
     {
-      image: 'assets/images/innovative.jpg',
+      image: 'assets/images/innov.jpg',
       title: 'INNOVATIVE SOLUTIONS',
+      icon: 'bulb',
       description: 'We continuously improve our services and technical capabilities to meet the evolving needs of our clients and industries.'
     },
     {
-      image: 'assets/images/responsivesupp.jpg',
+      image: 'assets/images/callsup.jpg',
       title: 'RESPONSIVE SUPPORT',
+      icon: 'support',
       description: '24/7 availability to answer your needs, providing immediate assistance and technical guidance whenever required.'
     }
   ];
 
-  // PDFs: public/assets/documents/   |   Logos: public/assets/logos/
+  activeWhy = 0; 
+
+  toggleWhy(i: number) {
+    this.activeWhy = this.activeWhy === i ? -1 : i;
+  }
+
   private rawLicenses = [
     {
       issuer: 'PCAB',
