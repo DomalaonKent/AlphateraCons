@@ -98,7 +98,7 @@ export class DashboardComponent implements OnInit, AfterViewInit {
       id: 1,
       title: 'Evacuation Project',
       category: 'Infrastructure',
-      image: 'assets/images/srmain.jpg',
+      image: 'assets/images/SR1.jpg',
       imagePosition: 'center',
       description: 'An evacuation center constructed by Alphatera Construction Supply, handled from start to finish by our team.'
     },
